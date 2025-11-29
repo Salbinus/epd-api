@@ -10,7 +10,7 @@ Or add your products to search_products.txt (one per line)
 """
 
 import sys
-from query_gipsfaserplatte import EPDApiClient
+from query_product import EPDApiClient
 import json
 
 
@@ -157,7 +157,7 @@ def main():
     print(f"Searched for {len(search_terms)} product(s)")
     print(f"\n💡 Next steps:")
     print(f"   1. Note the UUIDs of products that match your inventory")
-    print(f"   2. Get full details: python -c \"from query_gipsfaserplatte import EPDApiClient; client = EPDApiClient('{base_url}'); print(client.get_flow_details('YOUR_UUID', format='json'))\"")
+    print(f"   2. Get full details: python -c \"from query_product import EPDApiClient; client = EPDApiClient('{base_url}'); print(client.get_flow_details('YOUR_UUID', format='json'))\"")
     print(f"   3. Create a mapping: Your Product → Ökobau.dat UUID")
     print(f"   4. Use UUIDs to query environmental data when needed")
 

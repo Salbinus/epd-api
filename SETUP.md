@@ -29,7 +29,7 @@ pip install -r requirements.txt
 Test that everything works:
 
 ```bash
-python query_gipsfaserplatte.py --help
+python query_product.py --help
 ```
 
 ### Deactivate
@@ -54,7 +54,7 @@ deactivate
 
 3. **Test the API connection:**
    ```bash
-   python query_gipsfaserplatte.py
+   python query_product.py
    ```
 
 The script is pre-configured to use the Ökobau.dat API base URL by default.

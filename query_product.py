@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Script to query the EPD/LCA API for "Gipsfaserplatte" (gypsum fiber board)
+Script to query the Ökobau.dat EPD/LCA API for products and EPDs
 
 This script demonstrates how to:
 1. Search for flows (products) by name
@@ -9,10 +9,10 @@ This script demonstrates how to:
 4. Search processes (EPDs) related to the product
 
 Usage:
-    python query_gipsfaserplatte.py --base-url <API_BASE_URL> [--token <AUTH_TOKEN>]
+    python query_product.py --base-url <API_BASE_URL> [--token <AUTH_TOKEN>]
     
 Example:
-    python query_gipsfaserplatte.py --base-url https://api.example.com --token your_token_here
+    python query_product.py --base-url https://api.example.com --token your_token_here
 """
 
 import requests
@@ -322,7 +322,7 @@ def print_results_summary(data: Dict[str, Any], search_term: str):
 
 def main():
     parser = argparse.ArgumentParser(
-        description='Query EPD/LCA API for Gipsfaserplatte (gypsum fiber board)'
+        description='Query Ökobau.dat EPD/LCA API for products and EPDs'
     )
     parser.add_argument('--base-url', default='https://www.oekobaudat.de/OEKOBAU.DAT/resource',
                        help='Base URL of the API (default: https://www.oekobaudat.de/OEKOBAU.DAT/resource)')

@@ -11,7 +11,7 @@ Usage:
 import sys
 import json
 import argparse
-from query_gipsfaserplatte import EPDApiClient
+from query_product import EPDApiClient
 from typing import Dict, Any, List, Optional
 
 

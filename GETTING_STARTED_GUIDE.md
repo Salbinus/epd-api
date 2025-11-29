@@ -62,7 +62,7 @@ This guide provides a strategic approach to adding Environmental Product Declara
 **Get API access:**
 ```bash
 # Test connection using the provided script
-python query_gipsfaserplatte.py --base-url https://www.oekobaudat.de/OEKOBAU.DAT/resource --auto-discover
+python query_product.py --base-url https://www.oekobaudat.de/OEKOBAU.DAT/resource --auto-discover
 
 # Or use cURL for manual testing
 curl "https://www.oekobaudat.de/OEKOBAU.DAT/resource/nodeinfo?format=JSON"
@@ -373,7 +373,7 @@ CREATE TABLE product_epd_mapping (
 ### 8.2 API Integration Pattern
 
 ```python
-from query_gipsfaserplatte import EPDApiClient
+from query_product import EPDApiClient
 
 class ProductEPDManager:
     def __init__(self, base_url="https://www.oekobaudat.de/OEKOBAU.DAT/resource"):
@@ -467,7 +467,7 @@ class ProductEPDManager:
 - `schemas/EPD_Extensions_2019.xsd` - Extensions schema
 
 **Tools:**
-- `query_gipsfaserplatte.py` - API query script (adapt for your needs)
+- `query_product.py` - API query script (adapt for your needs)
 - `validation-profiles/` - Validation JAR files
 
 ---

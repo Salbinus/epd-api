@@ -25,7 +25,7 @@ The API provides a `/nodeinfo` endpoint that returns the actual `baseURL`. You c
 curl "http://localhost:8091/Node/nodeinfo?format=JSON" | jq '.baseURL'
 
 # Or with auto-discovery in Python script
-python query_gipsfaserplatte.py --base-url http://localhost:8091/Node --auto-discover
+python query_product.py --base-url http://localhost:8091/Node --auto-discover
 ```
 
 ## Quick Start
@@ -37,10 +37,10 @@ python query_gipsfaserplatte.py --base-url http://localhost:8091/Node --auto-dis
 pip install requests
 
 # Run with auto-discovery of base URL (recommended)
-python query_gipsfaserplatte.py --base-url http://localhost:8091/Node --auto-discover
+python query_product.py --base-url http://localhost:8091/Node --auto-discover
 
 # Run with explicit base URL
-python query_gipsfaserplatte.py --base-url http://your-api.com/Node --token YOUR_TOKEN
+python query_product.py --base-url http://your-api.com/Node --token YOUR_TOKEN
 
 # Common base URL patterns from documentation:
 # - http://localhost:8091/Node

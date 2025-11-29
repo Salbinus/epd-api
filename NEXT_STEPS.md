@@ -15,10 +15,10 @@ Don't browse through 5,002 products - instead, search for products that match yo
 source .venv/bin/activate
 
 # Search for a specific product by name
-python query_gipsfaserplatte.py --lang de
+python query_product.py --lang de
 
 # Or search in English
-python query_gipsfaserplatte.py --lang en
+python query_product.py --lang en
 ```
 
 **Example searches:**
@@ -31,7 +31,7 @@ python query_gipsfaserplatte.py --lang en
 Once you find a product UUID, get its full details:
 
 ```python
-from query_gipsfaserplatte import EPDApiClient
+from query_product import EPDApiClient
 
 client = EPDApiClient("https://www.oekobaudat.de/OEKOBAU.DAT/resource")
 product_uuid = "0093b8d5-46b7-46cc-b030-94197fe8bf48"  # Example UUID
@@ -79,12 +79,12 @@ Once you have an EPD UUID, you can extract:
 
 ```bash
 # 1. Search for your product
-python query_gipsfaserplatte.py
+python query_product.py
 
 # 2. Note the UUID from results
 # 3. Get details
 python -c "
-from query_gipsfaserplatte import EPDApiClient
+from query_product import EPDApiClient
 client = EPDApiClient('https://www.oekobaudat.de/OEKOBAU.DAT/resource')
 details = client.get_flow_details('YOUR_UUID_HERE', format='json', view='detail')
 import json
@@ -98,7 +98,7 @@ Create a CSV with your product names, then search:
 
 ```python
 import csv
-from query_gipsfaserplatte import EPDApiClient
+from query_product import EPDApiClient
 
 client = EPDApiClient("https://www.oekobaudat.de/OEKOBAU.DAT/resource")
 
@@ -182,7 +182,7 @@ with open('your_products.csv', 'r') as f:
 ## Example: Finding a Complete EPD
 
 ```python
-from query_gipsfaserplatte import EPDApiClient
+from query_product import EPDApiClient
 
 base_url = "https://www.oekobaudat.de/OEKOBAU.DAT/resource"
 client = EPDApiClient(base_url)
@@ -212,5 +212,5 @@ epd_details = client.get_flow_details(epd_uuid, format='json', view='detail')
 - Check `GETTING_STARTED_GUIDE.md` for detailed workflows
 - Review sample files in `sample_data/`
 - Test with `extract_product_details.py` to explore products
-- Use `query_gipsfaserplatte.py` as a template for custom searches
+- Use `query_product.py` as a template for custom searches
 

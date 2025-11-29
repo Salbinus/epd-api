@@ -9,7 +9,7 @@ import requests
 import json
 import sys
 from typing import Dict, Any, Optional
-from query_gipsfaserplatte import EPDApiClient
+from query_product import EPDApiClient
 
 
 def get_vendor_products(base_url: str, format: str = 'json') -> Dict[str, Any]:
@@ -255,11 +255,11 @@ def main():
     
     if product_uuids:
         print(f"\n💡 To get details for a specific product:")
-        print(f"   python query_gipsfaserplatte.py")
+        print(f"   python query_product.py")
         print(f"   Then use: GET /flows/{product_uuids[0]}")
         
         print(f"\n💡 To search for a specific product by name:")
-        print(f"   python query_gipsfaserplatte.py --lang de")
+        print(f"   python query_product.py --lang de")
 
 
 if __name__ == '__main__':
