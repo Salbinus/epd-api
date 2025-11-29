@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h2>Process Response Elements</h2>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="center">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>process</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: None </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@accessRestricted</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>uuid</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>permanentUri</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>dataSetVersion</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>name</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String Multilang </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>classification</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>class</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.classification </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@level</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.classification.class </td>
+    </tr>
+    <tr>
+      <td align="center"><em>generalComment</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String Multilang </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>synonyms</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String Multilang </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>type</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>quantitativeReference</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>referenceFlow</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.quantitativeReference </td>
+    </tr>
+    <tr>
+      <td align="center"><em>name</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String Multilang </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.quantitativeReference.referenceFlow </td>
+    </tr>
+    <tr>
+      <td align="center"><em>meanValue</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.quantitativeReference.referenceFlow </td>
+    </tr>
+    <tr>
+      <td align="center"><em>reference</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.quantitativeReference.referenceFlow </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@type</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">process.quantitativeReference.referenceFlow.reference </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@refObjectId</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">process.quantitativeReference.referenceFlow.reference </td>
+    </tr>
+    <tr>
+      <td align="center"><em>shortDescription</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String Multilang </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">process.quantitativeReference.referenceFlow.reference </td>
+    </tr>
+    <tr>
+      <td align="center"><em>functionalUnit</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String Multilang </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.quantitativeReference </td>
+    </tr>
+    <tr>
+      <td align="center"><em>location</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>time</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>referenceYear</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.time </td>
+    </tr>
+    <tr>
+      <td align="center"><em>validUntil</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.time </td>
+    </tr>
+    <tr>
+      <td align="center"><em>parameterized</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>hasResults</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>containsProductModel</em> (process)</td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>lciMethodInformation</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>methodPrinciple</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.lciMethodInformation </td>
+    </tr>
+    <tr>
+      <td align="center"><em>approach</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">may occur multiple times </td>
+      <td align="center"> </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.lciMethodInformation </td>
+    </tr>
+    <tr>
+      <td align="center"><em>completenessProductModel</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>complianceSystem</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@name</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.complianceSystem </td>
+    </tr>
+    <tr>
+      <td align="center"><em>overallCompliance</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.complianceSystem </td>
+    </tr>
+    <tr>
+      <td align="center"><em>review</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@type</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.review </td>
+    </tr>
+    <tr>
+      <td align="center"><em>scope</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.review </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@name</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.review.scope </td>
+    </tr>
+    <tr>
+      <td align="center"><em>method</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.review.scope </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@name</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.review.scope.method </td>
+    </tr>
+    <tr>
+      <td align="center"><em>dataQualityIndicators</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.review </td>
+    </tr>
+    <tr>
+      <td align="center"><em>dataQualityIndicator</em> (process)</td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.review.dataQualityIndicators </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@name</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">process.review.dataQualityIndicators.dataQualityIndicator </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@value</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">process.review.dataQualityIndicators.dataQualityIndicator </td>
+    </tr>
+    <tr>
+      <td align="center"><em>reviewDetails</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String Multilang </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.review </td>
+    </tr>
+    <tr>
+      <td align="center"><em>overallQuality</em> (process)</td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>useAdvice</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String Multilang </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>accessInformation</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>copyright</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.accessInformation </td>
+    </tr>
+    <tr>
+      <td align="center"><em>licenseType</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.accessInformation </td>
+    </tr>
+    <tr>
+      <td align="center"><em>useRestrictions</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String Multilang </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.accessInformation </td>
+    </tr>
+    <tr>
+      <td align="center"><em>format</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>ownership</em> (process) </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@type</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.ownership </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@refObjectId</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.ownership </td>
+    </tr>
+    <tr>
+      <td align="center"><em>shortDescription</em> </td>
+      <td align="center">&lt;description here&gt; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Type: String Multilang </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="center">Ancestors: process.ownership </td>
+    </tr>
+  </tbody>
+</table><footer>
+</footer>
+</html>

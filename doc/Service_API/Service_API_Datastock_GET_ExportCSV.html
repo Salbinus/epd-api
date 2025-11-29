@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>Export Datastock</h1>
+<p>GET operation that returns a CSV file containing the latest versions of all process datasets in a data stock.</p>
+<p>CSV export is only supported for datasets in ILCD+EPD format.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /datastocks/{datastock-uuid}/exportCSV
+</code></pre>
+<h3>Request Parameters</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>decimalSeparator</em> </td>
+      <td align="left">Indicate which decimal separator to use in CSV </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Values: <em>dot</em>, <em>comma</em> </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: <em>dot</em> </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<p>The response for <code>exportCSV</code> is a CSV file with the data from the process datasets. </p>
+<p>If proper permissions are missing for exporting the data stock, an HTTP 403 status code is returned instead.</p>
+<p>If CSV export is not enabled in the application settings, an HTTP 501 status code is returned for the <code>exportCSV</code> resource.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /datastocks/9a6a1a8c-045f-41af-ba45-13db07b636b0/exportCSV
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: text/plain
+</code></pre>
+<h3>Sample Request</h3>
+<pre><code>GET /datastocks/8fee9e8f-0827-40ac-bf44-e6ddd4b2988b/exportCSV
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 403 Forbidden
+</code></pre><footer>
+</footer>
+</html>

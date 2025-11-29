@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET Exchanges of a Process Dataset</h1>
+<p>GET operation to retrieve the list of exchanges for a specific process dataset.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /processes/{uuid}/exchanges
+</code></pre>
+<h3>Request Parameters</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>direction</em> </td>
+      <td align="left">The direction of the exchanges to be retrieved. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Optional </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Values: in, out </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: None </td>
+    </tr>
+    <tr>
+      <td align="center"><em>type</em> </td>
+      <td align="left">The type of the exchanges to be retrieved. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Optional </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Values: Elementary flow, Product flow, Waste flow, Other flow</td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: None </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<h3>Response Elements</h3>
+<p>A datasetList object containing flow objects is returned as response. See the sections <a href="#Response_Elements_DatasetList">"DatasetList Response Elements"</a> and <a href="#Response_Elements_Flow">"Flow Response Elements"</a> for a detailed description.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /processes/0cbf76cc-0192-4617-acd3-0fdb3cecf6c7/exchanges?direction=in
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<pre><code class="{.myxml}">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;
+&lt;serviceapi:dataSetList xmlns:serviceapi=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI&quot; xmlns:xlink=&quot;http://www.w3.org/1999/xlink&quot;
+    xmlns:flow=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI/Flow&quot; serviceapi:totalSize=&quot;60&quot; serviceapi:startIndex=&quot;0&quot; serviceapi:pageSize=&quot;60&quot;&gt;
+    &lt;flow:flow serviceapi:sourceId=&quot;ACME&quot; xlink:href=&quot;http://localhost:8091/Node/flows/fe0acd60-3ddc-11dd-ae5d-0050c2490048&quot;&gt;
+        &lt;serviceapi:uuid&gt;fe0acd60-3ddc-11dd-ae5d-0050c2490048&lt;/serviceapi:uuid&gt;
+        &lt;serviceapi:permanentUri&gt;http://lca.jrc.ec.europa.eu/lcainfohub/datasets/ilcd/flows/fe0acd60-3ddc-11dd-ae5d-0050c2490048_02.00.000.xml&lt;/serviceapi:permanentUri&gt;
+        &lt;serviceapi:dataSetVersion&gt;02.00.000&lt;/serviceapi:dataSetVersion&gt;
+        &lt;serviceapi:name xml:lang=&quot;en&quot;&gt;lead&lt;/serviceapi:name&gt;
+        &lt;flow:flowCategorization name=&quot;ilcd&quot;&gt;
+            &lt;serviceapi:category level=&quot;0&quot;&gt;Resources&lt;/serviceapi:category&gt;
+            &lt;serviceapi:category level=&quot;1&quot;&gt;Resources from ground&lt;/serviceapi:category&gt;
+            &lt;serviceapi:category level=&quot;2&quot;&gt;Non-renewable element resources from ground&lt;/serviceapi:category&gt;
+        &lt;/flow:flowCategorization&gt;
+        &lt;flow:type&gt;Elementary flow&lt;/flow:type&gt;
+        &lt;flow:referenceFlowProperty xlink:href=&quot;&quot;&gt;
+            &lt;flow:name xml:lang=&quot;de&quot;&gt;Formaldehyd&lt;/flow:name&gt;
+            &lt;flow:defaultUnit&gt;kg&lt;/flow:defaultUnit&gt;
+            &lt;serviceapi:reference type=&quot;flow property data set&quot; version=&quot;02.00.000&quot; uri=&quot;../flowproperties/93a60a56-a3c8-11da-a746-0800200b9a66_02.00.000.xml&quot;/&gt;
+        &lt;/flow:referenceFlowProperty&gt;
+    &lt;/flow:flow&gt;
+    &lt;flow:flow serviceapi:sourceId=&quot;ACME&quot; xlink:href=&quot;http://localhost:8091/Node/flows/1729ef88-6556-11dd-ad8b-0800200c9a66&quot;&gt;
+        &lt;serviceapi:uuid&gt;1729ef88-6556-11dd-ad8b-0800200c9a66&lt;/serviceapi:uuid&gt;
+        &lt;serviceapi:permanentUri&gt;http://lca.jrc.ec.europa.eu/lcainfohub/datasets/ilcd/flows/1729ef88-6556-11dd-ad8b-0800200c9a66_02.00.000.xml&lt;/serviceapi:permanentUri&gt;
+        &lt;serviceapi:dataSetVersion&gt;02.00.000&lt;/serviceapi:dataSetVersion&gt;
+        ...
+    &lt;/flow:flow&gt;
+&lt;/serviceapi:dataSetList&gt;
+</code></pre><footer>
+</footer>
+</html>

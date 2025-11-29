@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>POST Datasets</h1>
+<p>Basic POST operation to import one or more datasets into the database. Applies to all dataset types. A single dataset can be POSTed as well as a ZIP archive containing an arbitrary number of datasets.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>POST /processes
+POST /flows
+POST /flowproperties
+POST /unitgroups
+POST /sources
+POST /contacts
+POST /lciamethods
+</code></pre>
+<p>The content can be POSTed as <code>application/xml</code> (single dataset) or <code>multipart/form-data</code> (single dataset or ZIP archive). For the former case, the UUID of the data stock the data is to be stored in on the server side can optionally be specified as header parameter. For the latter, it can be transmitted as form parameter.</p>
+<h3>Form Parameters</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="left">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left"><em>file</em> </td>
+      <td align="left">The file input stream. Applies only for POSTing <code>multipart/form-data</code>. </td>
+    </tr>
+    <tr>
+      <td align="left"> </td>
+      <td align="left">Type: InputStream </td>
+    </tr>
+    <tr>
+      <td align="left"> </td>
+      <td align="left">Default: None (optional) </td>
+    </tr>
+    <tr>
+      <td align="left"><em>zipFileName (optional)</em> </td>
+      <td align="left">When POSTing an entire ZIP archive, this parameter needs to be present with the file name of the ZIP archive. Applies only for POSTing <code>multipart/form-data</code>. </td>
+    </tr>
+    <tr>
+      <td align="left"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="left"> </td>
+      <td align="left">Default: None </td>
+    </tr>
+    <tr>
+      <td align="left"><em>stock (optional)</em> </td>
+      <td align="left">The UUID of the root data stock to store the dataset(s) in. Applies only for POSTing <code>multipart/form-data</code>. </td>
+    </tr>
+    <tr>
+      <td align="left"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="left"> </td>
+      <td align="left">Default: None </td>
+    </tr>
+  </tbody>
+</table>
+<h3>Request Headers</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>stock (optional)</em> </td>
+      <td align="left">The UUID of the root data stock to store the dataset(s) in </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: None </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<p>If the import was successful, an HTTP 200 status code is returned along with a single datastock object that represents the datastock the imported dataset(s) has/have been stored in.</p>
+<h3>Response Elements</h3>
+<p>See <a href="#Response_Elements_Datastocks">Datastock Response Elements</a>.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>POST /processes
+stock: 7c6fdb08-902e-48de-bb94-9600bf317331
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;
+&lt;dataStock xmlns=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI&quot; root=&quot;true&quot;&gt;
+    &lt;uuid&gt;7c6fdb08-902e-48de-bb94-9600bf317331&lt;/uuid&gt;
+    &lt;shortName&gt;default&lt;/shortName&gt;
+    &lt;name xml:lang=&quot;en&quot;&gt;Default root data stock&lt;/name&gt;
+    &lt;description xml:lang=&quot;en&quot;&gt;This is the default root data stock&lt;/description&gt;
+&lt;/dataStock&gt;
+</code></pre><footer>
+</footer>
+</html>

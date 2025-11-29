@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET Reference Years for Process Datasets</h1>
+<p>Basic GET operation that returns a list of reference years that are present for process datasets.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /processes/referenceyears/
+</code></pre>
+<h3>Request Parameters</h3>
+<h4>Format</h4>
+<p>Data can either be returned in XML (default) or JSON formats, which can be controlled by using a request parameter:</p>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Values </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>format</em> </td>
+      <td align="left"><em>XML</em>,JSON </td>
+      <td align="left">Returns the result in the specified format. </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<h3>Response Elements</h3>
+<p>The response returned is a list of integers, wrapped in a integerList object. See the section <a href="#ServiceAPI#Response_Elements_IntegerList">"IntegerList Response Elements"</a> for a detailed description.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /processes/referenceyears/
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<pre><code class="{.myxml}">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;
+&lt;sapi:integerList xmlns:sapi=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI&quot;&gt;
+&lt;sapi:integer&gt;1996&lt;/sapi:integer&gt;
+&lt;sapi:integer&gt;1997&lt;/sapi:integer&gt;
+&lt;sapi:integer&gt;1999&lt;/sapi:integer&gt;
+&lt;sapi:integer&gt;2000&lt;/sapi:integer&gt;
+&lt;sapi:integer&gt;2001&lt;/sapi:integer&gt;
+&lt;sapi:integer&gt;2002&lt;/sapi:integer&gt;
+&lt;sapi:integer&gt;2004&lt;/sapi:integer&gt;
+&lt;sapi:integer&gt;2005&lt;/sapi:integer&gt;
+&lt;sapi:integer&gt;2006&lt;/sapi:integer&gt;
+&lt;sapi:integer&gt;2007&lt;/sapi:integer&gt;
+&lt;sapi:integer&gt;2008&lt;/sapi:integer&gt;
+&lt;sapi:integer&gt;2009&lt;/sapi:integer&gt;
+&lt;sapi:integer&gt;2010&lt;/sapi:integer&gt;
+&lt;/sapi:integerList&gt;
+</code></pre><footer>
+</footer>
+</html>

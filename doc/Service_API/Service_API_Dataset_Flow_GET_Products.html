@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET product flow datasets</h1>
+<p>GET operation to retrieve product flows that are representing specific or generic products.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /flows/products/?[type=specific|generic]&amp;[startIndex=0]&amp;[pageSize=500] 
+</code></pre>
+<h3>Request Parameters</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>type</em> </td>
+      <td align="left">In order to filter the type of product datasets returned, this attribute may be used. If omitted, all products will be returned.</td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: values "specific" or "generic" </td>
+    </tr>
+    <tr>
+      <td align="center"><em>startIndex</em> </td>
+      <td align="left">parameter for controlling pagination, see <a href="#ServiceAPI#GET_Datasets_Request_Parameters">GET Datasets Request Parameters</a> </td>
+    </tr>
+    <tr>
+      <td align="center"><em>pageSize</em> </td>
+      <td align="left">parameter for controlling pagination, see <a href="#ServiceAPI#GET_Datasets_Request_Parameters">GET Datasets Request Parameters</a> </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<h3>Response Elements</h3>
+<p>By default (and with proper access permissions), the full ILCD-formatted dataset is returned as HTML representation (if not otherwise specified). See the section <a href="#ServiceAPI#response_elements">"Response Elements"</a> for response elements in overview.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<p>~~~~ {.myxml} ~~~~</p><footer>
+</footer>
+</html>

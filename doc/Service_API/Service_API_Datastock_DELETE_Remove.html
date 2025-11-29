@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>Remove Assigned (DELETE) Datasets from a Logical Data Stock</h1>
+<p>PUT operations to remove assigned datasets from a specific logical data stock. Therefore the operator has to authenticate either by logging in or via Authentication token (see 'Chapter Authentication : Token-Based' for more information).  Applies to all dataset types.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>DELETE /datastocks/{datastock-uuid}/processes/{dataset-uuid}[?version={version}&amp;withDependencies={dependenciesmode}]
+DELETE /datastocks/{datastock-uuid}/flows/{dataset-uuid}[?version={version}&amp;withDependencies={dependenciesmode}]
+DELETE /datastocks/{datastock-uuid}/flowproperties/{dataset-uuid}[?version={version}&amp;withDependencies={dependenciesmode}]
+DELETE /datastocks/{datastock-uuid}/unitgroups/{dataset-uuid}[?version={version}&amp;withDependencies={dependenciesmode}]
+DELETE /datastocks/{datastock-uuid}/sources/{dataset-uuid}[?version={version}&amp;withDependencies={dependenciesmode}]
+DELETE /datastocks/{datastock-uuid}/contacts/{dataset-uuid}[?version={version}&amp;withDependencies={dependenciesmode}]
+DELETE /datastocks/{datastock-uuid}/lciamethods/{dataset-uuid}[?version={version}&amp;withDependencies={dependenciesmode}]
+</code></pre>
+<h3>Request Parameters</h3>
+<p>The request parameters are</p>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>withDependencies</em> </td>
+      <td align="left">The dependencies mode of the data set </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">The dependencies modes are: </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">- 0: none (selected entries only) </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">- 1: including reference flow(s) </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">- 2: all from same root data stock </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">- 3: all </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Optional </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Values: 0,1,2,3 </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: None </td>
+    </tr>
+    <tr>
+      <td align="center"><em>version</em> </td>
+      <td align="left">The version of the dataset. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Optional </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Values: &ast;&ast;.&ast;&ast;.&ast;&ast;&ast; </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: None </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<h3>Response Elements</h3>
+<p>The response returned is a message as a String reporting whether assigned dataset could be removed from data stock or reporting what went wrong during removal.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>DELETE
+                    /datastocks/aca74e60-146e-11e2-892e-0800200c9a66/processes/3fc467e6-280d-4de0-a426-a036b6a30c99?withDependencies=3&amp;version=03.000.000
+</code></pre>
+<h3>Sample Response if (Only) Assigned Dataset Could Be Removed From Data Stock</h3>
+<pre><code>HTTP/1.1 200 OK
+                    Content-Type: application/xml
+
+Dataset has been removed from data stock.
+</code></pre>
+<h3>Sample Response if Assigned Dataset With Dependencies Could Be Removed From Data Stock</h3>
+<pre><code>HTTP/1.1 200 OK
+                    Content-Type: application/xml
+
+Dataset with its dependencies has been removed from data stock.
+</code></pre>
+<h3>Sample Response if Data Stock is not correctly set</h3>
+<pre><code>HTTP/1.1 401 UNAUTHORIZED
+                    Content-Type: application/xml
+
+Data stock is not correctly set.
+</code></pre>
+<h3>Sample Response if Data Stock is no logical data stock</h3>
+<pre><code>HTTP/1.1 401 UNAUTHORIZED
+                    Content-Type: application/xml
+
+Data stock must be a logical data stock.
+</code></pre>
+<h3>Sample Response if User Is Not Permitted to Operate On Specified Data Stock</h3>
+<pre><code>HTTP/1.1 401 UNAUTHORIZED
+                    Content-Type: application/xml
+
+You are not permitted to operate on this data stock.
+</code></pre>
+<h3>Sample Response if Dataset UUID And Version Is Not Assigned to Data Stock</h3>
+<pre><code>HTTP/1.1 200 OK
+                    Content-Type: application/xml
+
+Dataset with given UUID and version is not assigned to data stock.
+</code></pre>
+<h3>Sample Response if Dataset UUID is Not Assigned to Data Stock</h3>
+<pre><code>HTTP/1.1 401 UNAUTHORIZED
+                    Content-Type: application/xml
+
+Dataset with given UUID is not assigned to data stock.
+</code></pre>
+<h3>Sample Response if Version Is Not In A Correct Format</h3>
+<pre><code>HTTP/1.1 401 UNAUTHORIZED
+                    Content-Type: application/xml
+
+Version is not in a correct format.
+</code></pre>
+<h3>Sample Response if Dependency Mode is not correctly set</h3>
+<pre><code>HTTP/1.1 401 UNAUTHORIZED
+                    Content-Type: application/xml
+
+Dependencies mode is not legal.
+</code></pre>
+<h3>Sample Response if An Unexpected Error Occured During Assigning</h3>
+<pre><code>HTTP/1.1 500 INTERNAL SERVER ERROR
+                    Content-Type: application/xml
+
+Dataset could not be removed from data stock.
+</code></pre>
+<p>~~~~</p><footer>
+</footer>
+</html>

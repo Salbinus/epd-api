@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h2>DatasetList Response Elements</h2>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>dataSetList</em> </td>
+      <td align="left">The container element for the list of dataset objects. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: None </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@sourceId</em> </td>
+      <td align="left">Node ID of the originating node. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataSetList </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@totalSize</em> </td>
+      <td align="left">Total size of the result set, i.e. number of contained dataset objects. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Integer </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataSetList </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@startIndex</em> </td>
+      <td align="left">The index of the first item in this list in relation to the entire result set. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Integer </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataSetList </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@pageSize</em> </td>
+      <td align="left">The page size (number of items) for this list. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Integer </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataSetList </td>
+    </tr>
+    <tr>
+      <td align="center"><em>process</em> (process) </td>
+      <td align="left">A process dataset object. See section <a href="#Response_Elements_Process">"Process Response Elements"</a> for a detailed description. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">optional, may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataSetList </td>
+    </tr>
+    <tr>
+      <td align="center"><em>flow</em> (flow) </td>
+      <td align="left">A flow dataset object. See section <a href="#Response_Elements_Flow">"Flow Response Elements"</a> for a detailed description. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">optional, may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataSetList </td>
+    </tr>
+    <tr>
+      <td align="center"><em>flowProperty</em> (flowproperty) </td>
+      <td align="left">A flow property dataset object. See section <a href="#Response_Elements_FlowProperty">"FlowProperty Response Elements"</a> for a detailed description. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">optional, may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataSetList </td>
+    </tr>
+    <tr>
+      <td align="center"><em>unitGroup</em>(unitgroup) </td>
+      <td align="left">A unit group dataset object. See section <a href="#Response_Elements_UnitGroup">"UnitGroup Response Elements"</a> for a detailed description. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">optional, may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataSetList </td>
+    </tr>
+    <tr>
+      <td align="center"><em>contact</em> (contact) </td>
+      <td align="left">A source dataset object. See section <a href="#Response_Elements_Source">"Source Response Elements"</a> for a detailed description. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">optional, may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataSetList </td>
+    </tr>
+    <tr>
+      <td align="center"><em>contact</em> (contact) </td>
+      <td align="left">A contact dataset object. See section <a href="#Response_Elements_Contact">"Contact Response Elements"</a> for a detailed description. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">optional, may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataSetList </td>
+    </tr>
+    <tr>
+      <td align="center"><em>lciamethod</em> (lciamethod) </td>
+      <td align="left">An LCIA method dataset object. See section <a href="#Response_Elements_LCIAMethod">"LCIAMethod Response Elements"</a> for a detailed description. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">optional, may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataSetList </td>
+    </tr>
+  </tbody>
+</table><footer>
+</footer>
+</html>

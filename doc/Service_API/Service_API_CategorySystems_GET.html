@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET Category Systems</h1>
+<p>GET operation that returns a list of all category system definitions.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /categorySystems/
+</code></pre>
+<h3>Request Parameters</h3>
+<p>None.</p>
+<h2>Responses</h2>
+<h3>Response Elements</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>categorySystems</em> </td>
+      <td align="left">The container element for the list of category system objects. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: none. </td>
+    </tr>
+    <tr>
+      <td align="center"><em>categorySystem</em> </td>
+      <td align="left">The container element for the category system object. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: categorySystems </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@name</em> </td>
+      <td align="left">The name of the category system. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: categorySystem </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /categorySystems
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<pre><code class="{.myxml}">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;
+&lt;sapi:categorySystems xmlns:sapi=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI&quot;&gt;
+	&lt;sapi:categorySystem name=&quot;ILCD&quot;/&gt;
+	&lt;sapi:categorySystem name=&quot;GaBiCategories&quot;/&gt;
+&lt;/sapi:categorySystems&gt;
+</code></pre><footer>
+</footer>
+</html>

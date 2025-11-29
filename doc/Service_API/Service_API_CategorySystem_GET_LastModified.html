@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET Category System Definition</h1>
+<p>GET operation that returns the timestamp when the category system definition was updated for the last time.</p>
+<p>The date/time format returned can be customized with patterns, the default format is "DAY.MONTH.YEAR".</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /categorySystems/{categorySystem-name}/lastModified
+</code></pre>
+<h3>Request Parameters</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Values </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>format</em> </td>
+      <td align="left">datetime pattern </td>
+      <td align="left">Formats the result in the specified pattern. Default is <code>dd.MM.YYYY</code>. Patterns are described <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html">here</a>. </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<h3>Response Elements</h3>
+<p>A date (and/or time) according to the pattern given.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /categorySystems/ILCD/lastModified
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: text/plain
+
+10.09.2018
+</code></pre>
+<h3>Sample Request</h3>
+<pre><code>GET /categorySystems/ILCD/lastModified?format=YYYY-MM-dd_HH:mm 
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: text/plain
+
+2018-09-10_14:27
+</code></pre><footer>
+</footer>
+</html>

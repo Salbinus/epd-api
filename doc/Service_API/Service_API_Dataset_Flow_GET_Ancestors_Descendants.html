@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET related datasets for a (Product) Flow</h1>
+<p>GET operation to retrieve product flows that are specific or generic for a given product flow.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>flows/{uuid}/descendants?[depth=n]
+flows/{uuid}/ancestors?[depth=n]
+flows/{uuid}/ancestor?[productType=specific|generic]
+</code></pre>
+<h3>Request Parameters</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>depth</em> </td>
+      <td align="left">Specifies how many levels of ancestry/descent should be traversed. If 0, all ancestors/descendants will be returned. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Integer </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: 0 (all) </td>
+    </tr>
+    <tr>
+      <td align="center"><em>productType</em> </td>
+      <td align="left">In order to filter the type of product datasets returned, this attribute may be used. If omitted, all products will be returned. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: values "specific" or "generic" </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<h3>Response Elements</h3>
+<p>The response returned is a list of flow overview objects, wrapped in a dataSetList object. See the section <a href="#ServiceAPI#Response_Elements_DatasetList">"DataSetList Response Elements"</a> for a detailed description.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<p>~~~~ {.myxml} ~~~~</p><footer>
+</footer>
+</html>

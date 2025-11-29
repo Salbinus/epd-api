@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET Digital File of a Source Dataset</h1>
+<p>GET operation to retrieve the digital file attachment for a specific source dataset.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /sources/{uuid}/{filename}
+</code></pre>
+<p>The filename must be URL encoded.</p>
+<pre><code>GET /sources/{uuid}/digitalfile
+</code></pre>
+<p>The latter variant will retrieve the first digital file entry for the specified dataset.</p>
+<h3>Request Parameters</h3>
+<p>none</p>
+<h2>Responses</h2>
+<p>The digital file.</p>
+<p>The returned MIME type will be <code>image/*</code> for images and <code>application/pdf</code> for files that carry a <code>.pdf</code> extension.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /sources/0a34866e-ce75-48c8-82e6-0080739e7154/100512%20System%20boundaries%20diagram%20-%20with%20reuse.jpg
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: image/jpg
+</code></pre>
+<p>(the image)</p>
+<h3>Sample Request</h3>
+<pre><code>GET /sources/cb1c5d4a-50ed-4d7b-828b-6fcd560ee17b/digitalfile
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/pdf
+</code></pre>
+<p>(the PDF document)</p><footer>
+</footer>
+</html>

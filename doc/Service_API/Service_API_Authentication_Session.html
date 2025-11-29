@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>Authentication : Session-Based</h1>
+<h2>Login</h2>
+<p>In order to perform certain operations, authentication may be required. This GET operation performs authentication against the application, setting a session cookie if successful.</p>
+<h3>Requests</h3>
+<h4>Syntax</h4>
+<pre><code>GET /authenticate/login
+</code></pre>
+<h4>Request Parameters</h4>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>userName</em> </td>
+      <td align="left">The username to authenticate with </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: None </td>
+    </tr>
+    <tr>
+      <td align="center"><em>password</em> </td>
+      <td align="left">The password to authenticate with </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: None </td>
+    </tr>
+  </tbody>
+</table>
+<h3>Responses</h3>
+<h4>Response Elements</h4>
+<p>None</p>
+<h3>Examples</h3>
+<h4>Sample Request</h4>
+<pre><code>GET /authenticate/login?userName=foo&amp;password=bar
+</code></pre>
+<h4>Sample Response if Login Successful</h4>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: text/plain
+
+Login successful
+</code></pre>
+<h4>Sample Response if Already Logged In</h4>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: text/plain
+
+You are already logged in as a user
+</code></pre>
+<h4>Sample Response if Wrong User Name or Password</h4>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: text/plain
+
+incorrect password or user name
+</code></pre>
+<h4>Sample Response if User Name or Password Missing in Request</h4>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: text/plain
+
+user name and password must have a value
+</code></pre>
+<h2>Logout</h2>
+<p>With this GET operation, the session for a currently authenticated user can be closed.</p>
+<h3>Requests</h3>
+<h4>Syntax</h4>
+<pre><code>GET /authenticate/logout
+</code></pre>
+<h4>Request Parameters</h4>
+<p>none</p>
+<h3>Responses</h3>
+<h4>Response Elements</h4>
+<p>None.</p>
+<h3>Examples</h3>
+<h4>Sample Request</h4>
+<pre><code>GET /authenticate/logout
+</code></pre>
+<h4>Sample Response if authenticated</h4>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: text/plain
+
+successfully logged out
+</code></pre>
+<h4>Sample Response if not authenticated</h4>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: text/plain
+
+currently not authenticated
+</code></pre>
+<h2>Status</h2>
+<p>With this GET operation, the current authentication status (authenticated or not) can be retrieved, as well the user name and any associated roles if authenticated. Both global roles as well as per-datastock permissions are shown.</p>
+<h3>Requests</h3>
+<h4>Syntax</h4>
+<pre><code>GET /authenticate/status
+</code></pre>
+<h4>Request Parameters</h4>
+<p>none</p>
+<h3>Responses</h3>
+<h4>Response Elements</h4>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>authInfo</em> </td>
+      <td align="left">Contains the elements that describe the authentication status. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: None </td>
+    </tr>
+    <tr>
+      <td align="center"><em>authenticated</em> </td>
+      <td align="left">Indicates whether the session is currently authenticated or not. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Boolean </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: authInfo </td>
+    </tr>
+    <tr>
+      <td align="center"><em>userName</em> </td>
+      <td align="left">The username for the current session </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: authInfo </td>
+    </tr>
+    <tr>
+      <td align="center"><em>role</em> </td>
+      <td align="left">One entry for each role associated for the current session </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: authInfo </td>
+    </tr>
+  </tbody>
+</table>
+<h3>Examples</h3>
+<h4>Sample Request</h4>
+<pre><code>GET /authenticate/status
+</code></pre>
+<h4>Sample Response if authenticated</h4>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<pre><code class="{.myxml}">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;
+&lt;authInfo xmlns=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI&quot;&gt;
+    &lt;authenticated&gt;true&lt;/authenticated&gt;
+    &lt;userName&gt;admin&lt;/userName&gt;
+    &lt;role&gt;ADMIN&lt;/role&gt;
+    &lt;role&gt;SUPER_ADMIN&lt;/role&gt;
+&lt;/authInfo&gt;
+</code></pre>
+<h4>Sample Response if authenticated with permissions on datastocks</h4>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<pre><code class="{.myxml}">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;
+&lt;authInfo xmlns=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI&quot;&gt;
+    &lt;authenticated&gt;true&lt;/authenticated&gt;
+    &lt;userName&gt;foobar&lt;/userName&gt;
+    &lt;dataStock root=&quot;true&quot;&gt;
+		&lt;uuid&gt;42217b74-22ba-4bda-78b6-faa412d0ac9f&lt;/uuid&gt;
+		&lt;shortName&gt;PRIVATE_DATASTOCK&lt;/shortName&gt;
+		&lt;role&gt;READ&lt;/role&gt;
+		&lt;role&gt;EXPORT&lt;/role&gt;
+		&lt;role&gt;WRITE&lt;/role&gt;
+		&lt;role&gt;IMPORT&lt;/role&gt;
+		&lt;role&gt;CHECKIN&lt;/role&gt;
+		&lt;role&gt;CHECKOUT&lt;/role&gt;
+		&lt;role&gt;RELEASE&lt;/role&gt;
+		&lt;role&gt;CREATE&lt;/role&gt;
+		&lt;role&gt;DELETE&lt;/role&gt;
+	&lt;/dataStock&gt;
+	&lt;dataStock root=&quot;false&quot;&gt;
+		&lt;uuid&gt;2996a429-b1ec-4b3b-a654-0c3a02afaa3d&lt;/uuid&gt;
+		&lt;shortName&gt;PUBLIC&lt;/shortName&gt;
+		&lt;role&gt;READ&lt;/role&gt;
+		&lt;role&gt;EXPORT&lt;/role&gt;
+	&lt;/dataStock&gt;
+&lt;/authInfo&gt;
+</code></pre>
+<h4>Sample Response if not authenticated</h4>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<pre><code class="{.myxml}">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;
+&lt;authInfo xmlns=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI&quot;&gt;
+    &lt;authenticated&gt;false&lt;/authenticated&gt;
+&lt;/authInfo&gt;
+</code></pre><footer>
+</footer>
+</html>

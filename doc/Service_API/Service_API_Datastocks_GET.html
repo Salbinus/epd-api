@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET Datastocks</h1>
+<p>GET operation that returns a list of all datastocks.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /datastocks
+</code></pre>
+<h3>Request Parameters</h3>
+<h4>Format</h4>
+<p>Data can either be returned in XML (default) or JSON formats, which can be controlled by using a request parameter:</p>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Values </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>format</em> </td>
+      <td align="left"><em>XML</em>,JSON </td>
+      <td align="left">Returns the result in the specified format. </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<h3>Response Elements</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>dataStockList</em> (datastock) </td>
+      <td align="left">The container element for the list of data stock objects. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: none. </td>
+    </tr>
+    <tr>
+      <td align="center"><em>dataStock</em> (datastock) </td>
+      <td align="left">The container element for the data stock object. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataStockList </td>
+    </tr>
+    <tr>
+      <td align="center"><em>@root</em> (datastock) </td>
+      <td align="left">Indicates whether the data stock is a root data stock. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Boolean </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataStock </td>
+    </tr>
+    <tr>
+      <td align="center"><em>uuid</em> </td>
+      <td align="left">The UUID of the data stock. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: UUID </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataStock </td>
+    </tr>
+    <tr>
+      <td align="center"><em>shortName</em> </td>
+      <td align="left">The short name (handle) of the data stock. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataStock </td>
+    </tr>
+    <tr>
+      <td align="center"><em>name</em> </td>
+      <td align="left">The name of the data stock. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String Multilang </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataStock </td>
+    </tr>
+    <tr>
+      <td align="center"><em>description</em> (datastock) </td>
+      <td align="left">A description for the data stock. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String Multilang </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">may occur multiple times </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: dataStock </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /datastocks
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<pre><code class="{.myxml}">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;
+&lt;sapi:dataStockList xmlns:sapi=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI&quot;&gt;
+   &lt;sapi:dataStock sapi:root=&quot;true&quot;&gt;
+        &lt;sapi:uuid&gt;c5b60a72-f031-4b71-bb23-834bfe0aee5a&lt;/sapi:uuid&gt;
+        &lt;sapi:shortName&gt;default&lt;/sapi:shortName&gt;
+        &lt;sapi:name xml:lang=&quot;en&quot;&gt;Default root data stock&lt;/sapi:name&gt;
+        &lt;sapi:description xml:lang=&quot;en&quot;&gt;This is the default root data stock&lt;/sapi:description&gt;
+    &lt;/sapi:dataStock&gt;
+    &lt;sapi:dataStock sapi:root=&quot;false&quot;&gt;
+        &lt;sapi:uuid&gt;3c2371ae-5328-47c5-b141-272401d36c64&lt;/sapi:uuid&gt;
+        &lt;sapi:shortName&gt;SOME_DATA&lt;/sapi:shortName&gt;
+        &lt;sapi:name xml:lang=&quot;en&quot;&gt;demo logical data stock&lt;/sapi:name&gt;
+        &lt;sapi:description xml:lang=&quot;en&quot;&gt;description&lt;/sapi:description&gt;
+    &lt;/sapi:dataStock&gt;
+&lt;/sapi:dataStockList&gt;
+</code></pre><footer>
+</footer>
+</html>

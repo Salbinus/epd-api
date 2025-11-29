@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET Dataset</h1>
+<p>Basic GET operations for all dataset types to retrieve a single dataset</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /processes/{uuid}?version={version}
+GET /flows/{uuid}?version={version}
+GET /flowproperties/{uuid}?version={version}
+GET /unitgroups/{uuid}?version={version}
+GET /sources/{uuid}?version={version}
+GET /contacts/{uuid}?version={version}
+GET /lciamethods/{uuid}?version={version}
+</code></pre>
+<h4>Versioning</h4>
+<p>By default, the most recent version of a dataset is retrieved. When specifying the version parameter, that specific version will be returned.</p>
+<h3>Request Parameters</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>version</em> </td>
+      <td align="left">The version number of the dataset to retrieve. If omitted, always the most recent version is retrieved.</td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Version number of the form 00.00.000 </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: None </td>
+    </tr>
+    <tr>
+      <td align="center"><em>format</em> </td>
+      <td align="left">Specifies the format of the response. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Values: XML, HTML </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: HTML </td>
+    </tr>
+    <tr>
+      <td align="center"><em>view</em> </td>
+      <td align="left">Specifies whether the response should be summary of the dataset, the entire dataset or just the metadata section. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Values: overview, detail, metadata (the value "full" as the equivalent for "detail" in previous versions has been deprecated) </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: full </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<h3>Response Elements</h3>
+<p>By default (and with proper access permissions), the full ILCD-formatted dataset is returned as HTML representation (if not otherwise specified). See the section <a href="#response_elements">"Response Elements"</a> for response elements in overview.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /processes/00000000-0000-0000-0000-000000000000?format=xml&amp;view=overview
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<pre><code class="{.myxml}">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;
+&lt;process xmlns:serviceapi=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI&quot; xmlns:xlink=&quot;http://www.w3.org/1999/xlink&quot; xmlns=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI/Process&quot; xmlns:flow=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI/Flow&quot; xmlns:flowProperty=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI/FlowProperty&quot; xmlns:unitGroup=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI/UnitGroup&quot; xmlns:lciamethod=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI/LCIAMethod&quot; xmlns:source=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI/Source&quot; xmlns:contact=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI/Contact&quot; serviceapi:accessRestricted=&quot;true&quot;&gt;
+    &lt;serviceapi:uuid&gt;00000000-0000-0000-0000-000000000000&lt;/serviceapi:uuid&gt;
+    &lt;serviceapi:permanentUri&gt;http://db.ilcd-network.org/data/processes/processtest&lt;/serviceapi:permanentUri&gt;
+    &lt;serviceapi:dataSetVersion&gt;01.00.000&lt;/serviceapi:dataSetVersion&gt;
+    &lt;serviceapi:name xml:lang=&quot;en&quot;&gt;Foo unit process&lt;/serviceapi:name&gt;
+    &lt;serviceapi:classification&gt;
+        &lt;serviceapi:class level=&quot;0&quot;&gt;Energy systems&lt;/serviceapi:class&gt;
+        &lt;serviceapi:class level=&quot;1&quot;&gt;Foo energy systems&lt;/serviceapi:class&gt;
+    &lt;/serviceapi:classification&gt;
+    &lt;serviceapi:generalComment xml:lang=&quot;en&quot;&gt;foo bar&lt;/serviceapi:generalComment&gt;
+    &lt;serviceapi:synonyms xml:lang=&quot;en&quot;&gt;Foobar&lt;/serviceapi:synonyms&gt;
+    &lt;serviceapi:synonyms xml:lang=&quot;de&quot;&gt;Fubar&lt;/serviceapi:synonyms&gt;
+    &lt;type&gt;Unit process, single operation&lt;/type&gt;
+    &lt;quantitativeReference&gt;
+        &lt;referenceFlow&gt;
+            &lt;name xml:lang=&quot;en&quot;&gt;electricity mix&lt;/name&gt;
+            &lt;meanValue&gt;0.0&lt;/meanValue&gt;
+            &lt;serviceapi:reference type=&quot;flow data set&quot; refObjectId=&quot;00000000-0000-0000-0000-000000000000&quot;&gt;
+                &lt;serviceapi:shortDescription xml:lang=&quot;en&quot;&gt;foo flow&lt;/serviceapi:shortDescription&gt;
+            &lt;/serviceapi:reference&gt;
+        &lt;/referenceFlow&gt;
+        &lt;functionalUnit xml:lang=&quot;en&quot;&gt;Foonctional Unit&lt;/functionalUnit&gt;
+    &lt;/quantitativeReference&gt;
+    &lt;location&gt;RER&lt;/location&gt;
+    &lt;time&gt;
+        &lt;referenceYear&gt;2009&lt;/referenceYear&gt;
+        &lt;validUntil&gt;2012&lt;/validUntil&gt;
+    &lt;/time&gt;
+    &lt;parameterized&gt;true&lt;/parameterized&gt;
+    &lt;hasResults&gt;true&lt;/hasResults&gt;
+    &lt;containsProductModel&gt;false&lt;/containsProductModel&gt;
+    &lt;lciMethodInformation&gt;
+        &lt;methodPrinciple&gt;Attributional&lt;/methodPrinciple&gt;
+        &lt;approach&gt;Allocation - gross calorific value&lt;/approach&gt;
+        &lt;approach&gt;Allocation - element content&lt;/approach&gt;
+    &lt;/lciMethodInformation&gt;
+    &lt;completenessProductModel&gt;All relevant flows quantified&lt;/completenessProductModel&gt;
+    &lt;complianceSystem name=&quot;ILCD Compliance - entry level&quot;&gt;
+        &lt;overallCompliance&gt;Fully compliant&lt;/overallCompliance&gt;
+    &lt;/complianceSystem&gt;
+    &lt;review type=&quot;Independent external review&quot;&gt;
+        &lt;scope name=&quot;LCI results or Partly terminated system&quot;&gt;
+            &lt;method name=&quot;Element balance&quot;/&gt;
+        &lt;/scope&gt;
+        &lt;dataQualityIndicators&gt;
+            &lt;dataQualityIndicator name=&quot;Completeness&quot; value=&quot;Good&quot;/&gt;
+        &lt;/dataQualityIndicators&gt;
+        &lt;reviewDetails xml:lang=&quot;en&quot;&gt;details here&lt;/reviewDetails&gt;
+    &lt;/review&gt;
+    &lt;overallQuality&gt;FOOOO&lt;/overallQuality&gt;
+    &lt;useAdvice xml:lang=&quot;en&quot;&gt;hear my advice&lt;/useAdvice&gt;
+    &lt;accessInformation&gt;
+        &lt;copyright&gt;true&lt;/copyright&gt;
+        &lt;licenseType&gt;Free of charge for all users and uses&lt;/licenseType&gt;
+        &lt;useRestrictions xml:lang=&quot;en&quot;&gt;Rated R&lt;/useRestrictions&gt;
+    &lt;/accessInformation&gt;
+    &lt;format&gt;ILCD 1.0&lt;/format&gt;
+    &lt;ownership type=&quot;contact data set&quot; refObjectId=&quot;00000000-0000-0000-0000-000000000000&quot;&gt;
+        &lt;serviceapi:shortDescription xml:lang=&quot;en&quot;&gt;JRC&lt;/serviceapi:shortDescription&gt;
+    &lt;/ownership&gt;
+&lt;/process&gt;
+</code></pre>
+<h3>Sample Request</h3>
+<pre><code>GET /processes/00000000-0000-0000-0000-000000000000?format=xml
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<pre><code class="{.myxml}">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;?xml-stylesheet version=&quot;1.0&quot; href=&quot;../../stylesheets/process2html.xsl&quot; type=&quot;text/xsl&quot;?&gt;
+&lt;processDataSet xmlns=&quot;http://lca.jrc.it/ILCD/Process&quot; xmlns:common=&quot;http://lca.jrc.it/ILCD/Common&quot; locations=&quot;../ILCDLocations.xml&quot; version=&quot;1.1&quot;&gt;
+&lt;processInformation&gt;
+&lt;dataSetInformation&gt;
+&lt;common:UUID&gt;00000000-0000-0000-0000-000000000000&lt;/common:UUID&gt;
+&lt;name&gt;
+&lt;baseName xml:lang=&quot;en&quot;&gt;Electricity Mix, Foo&lt;/baseName&gt;
+&lt;treatmentStandardsRoutes xml:lang=&quot;en&quot;&gt;AC&lt;/treatmentStandardsRoutes&gt;
+&lt;mixAndLocationTypes xml:lang=&quot;en&quot;&gt;consumption mix, at consumer&lt;/mixAndLocationTypes&gt;
+&lt;functionalUnitFlowProperties xml:lang=&quot;en&quot;&gt;1kV - 60kV&lt;/functionalUnitFlowProperties&gt;
+&lt;/name&gt;
+&lt;common:synonyms xml:lang=&quot;en&quot;&gt;power grid mix&lt;/common:synonyms&gt;
+&lt;classificationInformation&gt;
+&lt;common:classification&gt;
+&lt;common:class level=&quot;0&quot;&gt;Energy carriers and technologies&lt;/common:class&gt;
+&lt;common:class level=&quot;1&quot;&gt;Electricity&lt;/common:class&gt;
+&lt;/common:classification&gt;
+&lt;/classificationInformation&gt;
+&lt;common:generalComment xml:lang=&quot;en&quot;&gt;Good overall data quality. Energy carrier mix information based on official statistical information including import/export. Detailed power plant models were used, which combine measured emissions plus calculated values for not measured emissions of e.g. organics or heavy metals. Energy carrier extraction and processing data is of sufficient to good (e.g. refinery) data quality. Inventory is partly based on primary industry data, partly on secondary literature data.&lt;/common:generalComment&gt;
+&lt;/dataSetInformation&gt;
+&lt;quantitativeReference type=&quot;Reference flow(s)&quot;&gt;
+&lt;referenceToReferenceFlow&gt;63&lt;/referenceToReferenceFlow&gt;
+&lt;/quantitativeReference&gt;
+&lt;time&gt;
+&lt;common:referenceYear&gt;2002&lt;/common:referenceYear&gt;
+&lt;common:dataSetValidUntil&gt;2010&lt;/common:dataSetValidUntil&gt;
+&lt;common:timeRepresentativenessDescription xml:lang=&quot;en&quot;&gt;Annual average&lt;/common:timeRepresentativenessDescription&gt;
+&lt;/time&gt;
+&lt;geography&gt;
+...
+&lt;/processDataSet&gt;
+</code></pre><footer>
+</footer>
+</html>

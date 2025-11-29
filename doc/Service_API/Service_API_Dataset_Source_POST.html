@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>POST Source Dataset with binary attachments</h1>
+<p>Basic POST operation to import one source dataset along with its binary attachments into the database.</p>
+<h2>Requests</h2>
+<h3>Form Parameters</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>file</em> </td>
+      <td align="left">The file input stream. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: InputStream </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: None (optional) </td>
+    </tr>
+    <tr>
+      <td align="center"><em>stock (optional)</em> </td>
+      <td align="left">The UUID of the root data stock to store the dataset(s) in. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: None </td>
+    </tr>
+    <tr>
+      <td align="center"><em>{the file name}</em> </td>
+      <td align="left">The file name. NOTE: This may only contain ASCII characters. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ideally, use only letters, numbers, and the characters -_#+=. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Syntax</h2>
+<pre><code>POST /sources/withBinaries
+</code></pre>
+<p>The content can be POSTed as <code>multipart/form-data</code>. The UUID of the data stock the data is to be stored in on the server side may be transmitted as either option form parameter or optional header parameter.</p>
+<p>The binary attachments can be provided as InputStreams wrapped in MultiPart fields, where the MultiPart field identifier is the case sensitive name of the file without path (e.g. "recycling.png") and its contents is the ImputStream.</p>
+<h2>Responses</h2>
+<p>If the import was successful, an HTTP 200 status code is returned along with a single datastock object that represents the datastock the imported dataset(s) has/have been stored in.</p>
+<h3>Response Elements</h3>
+<p>See <a href="#Response_Elements_Datastocks">Datastock Response Elements</a>.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>POST /sources/withBinaries
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;
+&lt;dataStock xmlns=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI&quot; root=&quot;true&quot;&gt;
+    &lt;uuid&gt;7c6fdb08-902e-48de-bb94-9600bf317331&lt;/uuid&gt;
+    &lt;shortName&gt;default&lt;/shortName&gt;
+    &lt;name xml:lang=&quot;en&quot;&gt;Default root data stock&lt;/name&gt;
+    &lt;description xml:lang=&quot;en&quot;&gt;This is the default root data stock&lt;/description&gt;
+&lt;/dataStock&gt;
+</code></pre><footer>
+</footer>
+</html>

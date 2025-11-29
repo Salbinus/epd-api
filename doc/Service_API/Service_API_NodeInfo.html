@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>Node Information</h1>
+<p>This GET operation retrieves information about the node.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /nodeinfo
+</code></pre>
+<h3>Request Parameters</h3>
+<p>None.</p>
+<h2>Responses</h2>
+<h3>Response Elements</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>nodeInfo</em> </td>
+      <td align="left">Contains the elements with the node information. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: Container </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: None. </td>
+    </tr>
+    <tr>
+      <td align="center"><em>nodeID</em> </td>
+      <td align="left">The ID of the node. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String (no spaces allowed) </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: nodeInfo </td>
+    </tr>
+    <tr>
+      <td align="center"><em>name</em> </td>
+      <td align="left">The full name of the node </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: nodeInfo </td>
+    </tr>
+    <tr>
+      <td align="center"><em>operator</em> </td>
+      <td align="left">The person or entity operating this node </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: nodeInfo </td>
+    </tr>
+    <tr>
+      <td align="center"><em>description</em> </td>
+      <td align="left">A description of the node </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: nodeInfo </td>
+    </tr>
+    <tr>
+      <td align="center"><em>baseURL</em> </td>
+      <td align="left">The base URL of the node's service interface. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: nodeInfo </td>
+    </tr>
+    <tr>
+      <td align="center"><em>administrativeContact</em> </td>
+      <td align="left">The element carrying information about the administrative contact for the node. </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: nodeInfo </td>
+    </tr>
+    <tr>
+      <td align="center"><em>centralContactPoint</em> </td>
+      <td align="left">The central contact point </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: nodeInfo.centralContactPoint </td>
+    </tr>
+    <tr>
+      <td align="center"><em>email</em> </td>
+      <td align="left">The email address </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: nodeInfo.centralContactPoint </td>
+    </tr>
+    <tr>
+      <td align="center"><em>phone</em> </td>
+      <td align="left">The phone number </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: nodeInfo.centralContactPoint </td>
+    </tr>
+    <tr>
+      <td align="center"><em>www</em> </td>
+      <td align="left">The www address </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Type: String </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Ancestors: nodeInfo.centralContactPoint </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /nodeinfo
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<pre><code class="{.myxml}">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;
+&lt;nodeInfo xmlns=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI/NodeInfo&quot; xmlns:contact=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI/Contact&quot;&gt;
+    &lt;nodeID&gt;ACME&lt;/nodeID&gt;
+    &lt;name&gt;ACME Public LCI Database&lt;/name&gt;
+    &lt;operator&gt;ACME Inc.&lt;/operator&gt;
+    &lt;description xml:lang=&quot;en&quot;&gt;Free Text Description&lt;/description&gt;
+    &lt;baseURL&gt;http://lci.acme.com/DB&lt;/baseURL&gt;
+    &lt;administrativeContact&gt;
+        &lt;contact:centralContactPoint&gt;ACME Inc. Worldwide Headquarters&lt;/contact:centralContactPoint&gt;
+        &lt;contact:email&gt;info@acme.com&lt;/contact:email&gt;
+        &lt;contact:phone&gt;+49 721 555 4242&lt;/contact:phone&gt;
+        &lt;contact:www&gt;www.acme.com&lt;/contact:www&gt;
+    &lt;/administrativeContact&gt;
+&lt;/nodeInfo&gt;
+</code></pre><footer>
+</footer>
+</html>

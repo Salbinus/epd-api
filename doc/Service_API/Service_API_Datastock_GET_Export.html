@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>Export Datastock</h1>
+<p>GET operation that returns a compressed ZIP archive containing the latest versions of all datasets in a data stock.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /datastocks/{datastock-uuid}/export
+</code></pre>
+<h3>Request Parameters</h3>
+<p>None.</p>
+<h2>Responses</h2>
+<p>The response for <code>export</code> is a ZIP archive. </p>
+<p>If proper permissions are missing for exporting the data stock, an HTTP 403 status code is returned instead.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /datastocks/9a6a1a8c-045f-41af-ba45-13db07b636b0/export
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/zip
+</code></pre>
+<h3>Sample Request</h3>
+<pre><code>GET /datastocks/8fee9e8f-0827-40ac-bf44-e6ddd4b2988b/export
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 403 Forbidden
+</code></pre><footer>
+</footer>
+</html>

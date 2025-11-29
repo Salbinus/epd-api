@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET Process Datasets (Query)</h1>
+<p>Process datasets can be queried for a number of fields that can be specified as request parameters. All of those parameters specified are regarded as AND conjuction.</p>
+<p>Some paramters will work in "contains" match mode, that means the given search string may be contained somewhere in the field to be searched. For others, the exact value has to be given (see table below).</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /processes?search=true[&amp;param=value][&amp;param=value]
+</code></pre>
+<h3>Request Parameters</h3>
+<h4>Search</h4>
+<p>These parameters can be used to search for specific attributes or any combination thereof:</p>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Data type</th>
+      <th align="left">Match mode</th>
+      <th align="left">Multiple</th>
+      <th align="left">Sortable</th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>name</em> </td>
+      <td align="left">String </td>
+      <td align="left">contains </td>
+      <td align="left">no </td>
+      <td align="left">yes </td>
+      <td align="left">Matches name and synonyms fields. May contain multiple terms separated by spaces which will be applied using AND. </td>
+    </tr>
+    <tr>
+      <td align="center"><em>description</em> </td>
+      <td align="left">String </td>
+      <td align="left">contains </td>
+      <td align="left">no </td>
+      <td align="left">no </td>
+      <td align="left">Matches "general comment" and "use advice" field </td>
+    </tr>
+    <tr>
+      <td align="center"><em>location</em> </td>
+      <td align="left">String </td>
+      <td align="left">exact </td>
+      <td align="left">yes </td>
+      <td align="left">yes </td>
+      <td align="left">Matches location field, regional code to be given. </td>
+    </tr>
+    <tr>
+      <td align="center"><em>validUntil</em> </td>
+      <td align="left">Year </td>
+      <td align="left">&gt;= than </td>
+      <td align="left">no </td>
+      <td align="left">yes </td>
+      <td align="left">Matches the "valid until" date (year). Exact match mode can be forced with a "=" prefix of the argument. </td>
+    </tr>
+    <tr>
+      <td align="center"><em>referenceYear</em> </td>
+      <td align="left">Year </td>
+      <td align="left">exact </td>
+      <td align="left">no </td>
+      <td align="left">yes </td>
+      <td align="left">Matches the reference year </td>
+    </tr>
+    <tr>
+      <td align="center"><em>classes</em> </td>
+      <td align="left">String </td>
+      <td align="left">contains </td>
+      <td align="left">no </td>
+      <td align="left">yes </td>
+      <td align="left">Matches any name in the dataset's classification </td>
+    </tr>
+    <tr>
+      <td align="center"><em>classId</em> </td>
+      <td align="left">String </td>
+      <td align="left">exact </td>
+      <td align="left">no </td>
+      <td align="left">no </td>
+      <td align="left">Matches any class id in the dataset's classification </td>
+    </tr>
+    <tr>
+      <td align="center"><em>subType</em> </td>
+      <td align="left">Enum </td>
+      <td align="left">exact </td>
+      <td align="left">yes </td>
+      <td align="left">yes </td>
+      <td align="left">Matches the subtype (only for ILCD+EPD). Accepts values like <code>GENERIC_DATASET</code>, <code>SPECIFIC_DATASET</code> etc. </td>
+    </tr>
+    <tr>
+      <td align="center"><em>type</em> </td>
+      <td align="left">Enum </td>
+      <td align="left">exact </td>
+      <td align="left">no </td>
+      <td align="left">yes </td>
+      <td align="left">Matches the dataset type </td>
+    </tr>
+    <tr>
+      <td align="center"><em>parameterized</em> </td>
+      <td align="left">Boolean </td>
+      <td align="left"> </td>
+      <td align="left"> </td>
+      <td align="left"> </td>
+      <td align="left">Matches the parameterized property </td>
+    </tr>
+    <tr>
+      <td align="center"><em>owner</em> </td>
+      <td align="left">String </td>
+      <td align="left">contains </td>
+      <td align="left">no </td>
+      <td align="left">yes </td>
+      <td align="left">Matches the owner of the dataset </td>
+    </tr>
+    <tr>
+      <td align="center"><em>dataSource</em> </td>
+      <td align="left">String </td>
+      <td align="left">exact </td>
+      <td align="left">yes </td>
+      <td align="left">no </td>
+      <td align="left">Matches the datasources (UUID) </td>
+    </tr>
+    <tr>
+      <td align="center"><em>dataSourceMode</em> </td>
+      <td align="left">String </td>
+      <td align="left"> </td>
+      <td align="left"> </td>
+      <td align="left"> </td>
+      <td align="left">Values "OR" (default) or "NOT" - will determine whether result must match any (OR) or none (NOT) given datasource UUIDs </td>
+    </tr>
+    <tr>
+      <td align="center"><em>datasetGenerator</em></td>
+      <td align="left">String </td>
+      <td align="left">exact </td>
+      <td align="left">yes </td>
+      <td align="left">no </td>
+      <td align="left">Matches the contacts under dataset generator (UUID) </td>
+    </tr>
+    <tr>
+      <td align="center"><em>datasetGeneratorMode</em> </td>
+      <td align="left">String </td>
+      <td align="left"> </td>
+      <td align="left"> </td>
+      <td align="left"> </td>
+      <td align="left">Values "OR" (default) or "NOT" - will determine whether result must match any (OR) or none (NOT) given contact UUIDs </td>
+    </tr>
+    <tr>
+      <td align="center"><em>compliance</em> </td>
+      <td align="left">String </td>
+      <td align="left">exact </td>
+      <td align="left">yes </td>
+      <td align="left">yes </td>
+      <td align="left">Matches the compliance declarations (UUID) </td>
+    </tr>
+    <tr>
+      <td align="center"><em>complianceMode</em> </td>
+      <td align="left">String </td>
+      <td align="left"> </td>
+      <td align="left"> </td>
+      <td align="left"> </td>
+      <td align="left">Values "OR" (default) or "AND" - will determine whether result must match any (OR) or all (AND) given compliance system UUIDs </td>
+    </tr>
+  </tbody>
+</table>
+<p>Parameters indicated as multiple occurrence can be given multiple times (which by default corresponds to boolean OR).</p>
+<h4>Sort</h4>
+<p>For optional sorting of the results, the following parameters can be used:</p>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Data type</th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>sortBy</em> </td>
+      <td align="left">String </td>
+      <td align="left">Sorts the result by a specific attribute. Value can be the name of any of the parameters from the table above</td>
+    </tr>
+    <tr>
+      <td align="center">where sortable is true. </td>
+    </tr>
+    <tr>
+      <td align="center"><em>sortOrder</em> </td>
+      <td align="left">Boolean </td>
+      <td align="left">If true, sort ascending, otherwise descending. Defaults to true. </td>
+    </tr>
+  </tbody>
+</table>
+<h4>Format</h4>
+<p>Data can either be returned in XML (default) or JSON formats, which can be controlled by using a request parameter:</p>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Values </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>format</em> </td>
+      <td align="left"><em>XML</em>,JSON </td>
+      <td align="left">Returns the result in the specified format. </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<h3>Response Elements</h3>
+<p>The response returned is a list of process dataset overview objects, wrapped in a dataSetList object. See the section <a href="#Response_Elements_DatasetList">"DataSetList Response Elements"</a> for a detailed description.</p>
+<h2>Examples</h2>
+<p>The following request would yield all datasets that contain the word "foo" in their name and declare a validity until 2020.</p>
+<h3>Sample Request</h3>
+<pre><code>GET /processes?search=true&amp;name=foo&amp;validUntil=2020
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre><footer>
+</footer>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>Network Nodes Information</h1>
+<p>This GET operation retrieves information about the connected network nodes.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /networknodes/nodeids
+</code></pre>
+<h3>Request Parameters</h3>
+<h4>Format</h4>
+<p>Data can either be returned in XML (default) or JSON formats, which can be controlled by using a request parameter:</p>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Values </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>format</em> </td>
+      <td align="left"><em>XML</em>,JSON </td>
+      <td align="left">Returns the result in the specified format. </td>
+    </tr>
+  </tbody>
+</table>
+<p>The response returned is a list of strings, wrapped in a stringList object. See the section <a href="#ServiceAPI#Response_Elements_StringList">"StringList Response Elements"</a> for a detailed description.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /networknodes/nodeids
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<pre><code class="{.myxml}">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;
+&lt;sapi:stringList xmlns:sapi=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI&quot;&gt;
+	&lt;sapi:string&gt;ACME2&lt;/sapi:string&gt;
+	&lt;sapi:string&gt;ATLANTIS&lt;/sapi:string&gt;
+	&lt;sapi:string&gt;POMPINIA&lt;/sapi:string&gt;
+&lt;/sapi:stringList&gt;
+</code></pre><footer>
+</footer>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET Category System Definition</h1>
+<p>GET operation that returns a stored category system definition for a specific category system.</p>
+<p>Data can either be returned in XML (default) or XLS formats, which can be controlled by using a request parameter (see below).</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /categorySystems/{categorySystem-name}
+</code></pre>
+<h3>Request Parameters</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Values </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>format</em> </td>
+      <td align="left"><em>XML</em>,XLS </td>
+      <td align="left">Returns the result in the specified format. </td>
+    </tr>
+    <tr>
+      <td align="center"><em>countStock</em> </td>
+      <td align="left">String </td>
+      <td align="left">When the id of a data stock is given here, for each category the total counts of datasets in this datastock will be added to the output (XLS only). </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<h3>Response Elements</h3>
+<p>A CategorySystem definitions in accordance with the ILCD format (see example below).</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /categorySystems/ILCD
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<pre><code class="{.myxml}">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;c:CategorySystem xmlns:c=&quot;http://lca.jrc.it/ILCD/Categories&quot; name=&quot;ILCD&quot;&gt;
+    &lt;c:categories dataType=&quot;Process&quot;&gt;
+        &lt;c:category id=&quot;1&quot; name=&quot;Energy carriers and technologies&quot;&gt;
+            &lt;c:category id=&quot;1.1&quot; name=&quot;Energetic raw materials&quot;/&gt;
+            &lt;c:category id=&quot;1.2&quot; name=&quot;Electricity&quot;/&gt;
+            &lt;c:category id=&quot;1.3&quot; name=&quot;Heat and steam&quot;/&gt;
+            &lt;c:category id=&quot;1.4&quot; name=&quot;Mechanical energy&quot;/&gt;
+            &lt;c:category id=&quot;1.5&quot; name=&quot;Hard coal based fuels&quot;/&gt;
+            &lt;c:category id=&quot;1.6&quot; name=&quot;Lignite based fuels&quot;/&gt;
+            &lt;c:category id=&quot;1.7&quot; name=&quot;Crude oil based fuels&quot;/&gt;
+            &lt;c:category id=&quot;1.8&quot; name=&quot;Natural gas based fuels&quot;/&gt;
+            &lt;c:category id=&quot;1.9&quot; name=&quot;Nuclear fuels&quot;/&gt;
+            &lt;c:category id=&quot;1.10&quot; name=&quot;Other non-renewable fuels&quot;/&gt;
+            &lt;c:category id=&quot;1.11&quot; name=&quot;Renewable fuels&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;2&quot; name=&quot;Materials production&quot;&gt;
+            &lt;c:category id=&quot;2.1&quot; name=&quot;Non-energetic raw materials&quot;/&gt;
+            &lt;c:category id=&quot;2.2&quot; name=&quot;Metals and semimetals&quot;/&gt;
+            &lt;c:category id=&quot;2.3&quot; name=&quot;Organic chemicals&quot;/&gt;
+            &lt;c:category id=&quot;2.4&quot; name=&quot;Inorganic chemicals&quot;/&gt;
+            &lt;c:category id=&quot;2.5&quot; name=&quot;Glass and ceramics&quot;/&gt;
+            &lt;c:category id=&quot;2.6&quot; name=&quot;Other mineralic materials&quot;/&gt;
+            &lt;c:category id=&quot;2.7&quot; name=&quot;Plastics&quot;/&gt;
+            &lt;c:category id=&quot;2.8&quot; name=&quot;Paper and cardboards&quot;/&gt;
+            &lt;c:category id=&quot;2.9&quot; name=&quot;Water&quot;/&gt;
+            &lt;c:category id=&quot;2.10&quot; name=&quot;Agricultural production means&quot;/&gt;
+            &lt;c:category id=&quot;2.11&quot; name=&quot;Food and renewable raw materials&quot;/&gt;
+            &lt;c:category id=&quot;2.12&quot; name=&quot;Wood&quot;/&gt;
+            &lt;c:category id=&quot;2.13&quot; name=&quot;Other materials&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;3&quot; name=&quot;Systems&quot;&gt;
+            &lt;c:category id=&quot;3.1&quot; name=&quot;Packaging&quot;/&gt;
+            &lt;c:category id=&quot;3.2&quot; name=&quot;Electrics and electronics&quot;/&gt;
+            &lt;c:category id=&quot;3.3&quot; name=&quot;Vehicles&quot;/&gt;
+            &lt;c:category id=&quot;3.4&quot; name=&quot;Other machines&quot;/&gt;
+            &lt;c:category id=&quot;3.5&quot; name=&quot;Construction&quot;/&gt;
+            &lt;c:category id=&quot;3.6&quot; name=&quot;White goods&quot;/&gt;
+            &lt;c:category id=&quot;3.7&quot; name=&quot;Textiles, furnitures and other interiors&quot;/&gt;
+            &lt;c:category id=&quot;3.8&quot; name=&quot;Unspecific parts&quot;/&gt;
+            &lt;c:category id=&quot;3.9&quot; name=&quot;Paints and chemical preparations&quot;/&gt;
+            &lt;c:category id=&quot;3.10&quot; name=&quot;Other systems&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;4&quot; name=&quot;End-of-life treatment&quot;&gt;
+            &lt;c:category id=&quot;4.1&quot; name=&quot;Reuse or further use&quot;/&gt;
+            &lt;c:category id=&quot;4.2&quot; name=&quot;Material recycling&quot;/&gt;
+            &lt;c:category id=&quot;4.3&quot; name=&quot;Raw material recycling&quot;/&gt;
+            &lt;c:category id=&quot;4.4&quot; name=&quot;Energy recycling&quot;/&gt;
+            &lt;c:category id=&quot;4.5&quot; name=&quot;Landfilling&quot;/&gt;
+            &lt;c:category id=&quot;4.6&quot; name=&quot;Waste collection&quot;/&gt;
+            &lt;c:category id=&quot;4.7&quot; name=&quot;Waste water treatment&quot;/&gt;
+            &lt;c:category id=&quot;4.8&quot; name=&quot;Raw gas treatment&quot;/&gt;
+            &lt;c:category id=&quot;4.9&quot; name=&quot;Other end-of-life services&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;5&quot; name=&quot;Transport services&quot;&gt;
+            &lt;c:category id=&quot;5.1&quot; name=&quot;Road&quot;/&gt;
+            &lt;c:category id=&quot;5.2&quot; name=&quot;Rail&quot;/&gt;
+            &lt;c:category id=&quot;5.3&quot; name=&quot;Water&quot;/&gt;
+            &lt;c:category id=&quot;5.4&quot; name=&quot;Air&quot;/&gt;
+            &lt;c:category id=&quot;5.5&quot; name=&quot;Other transport&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;6&quot; name=&quot;Other Services&quot;&gt;
+            &lt;c:category id=&quot;6.1&quot; name=&quot;Cleaning&quot;/&gt;
+            &lt;c:category id=&quot;6.2&quot; name=&quot;Storage&quot;/&gt;
+            &lt;c:category id=&quot;6.3&quot; name=&quot;Health, social services, beauty and wellness&quot;/&gt;
+            &lt;c:category id=&quot;6.4&quot; name=&quot;Repair and maintenance&quot;/&gt;
+            &lt;c:category id=&quot;6.5&quot; name=&quot;Sale and whole sale&quot;/&gt;
+            &lt;c:category id=&quot;6.6&quot; name=&quot;Communication and information services&quot;/&gt;
+            &lt;c:category id=&quot;6.7&quot; name=&quot;Financial, legal, and insurance&quot;/&gt;
+            &lt;c:category id=&quot;6.8&quot; name=&quot;Administration and government&quot;/&gt;
+            &lt;c:category id=&quot;6.9&quot; name=&quot;Defence&quot;/&gt;
+            &lt;c:category id=&quot;6.10&quot; name=&quot;Lodging and gastronomy&quot;/&gt;
+            &lt;c:category id=&quot;6.11&quot; name=&quot;Education&quot;/&gt;
+            &lt;c:category id=&quot;6.12&quot; name=&quot;Research and development&quot;/&gt;
+            &lt;c:category id=&quot;6.13&quot; name=&quot;Entertainment&quot;/&gt;
+            &lt;c:category id=&quot;6.14&quot; name=&quot;Renting&quot;/&gt;
+            &lt;c:category id=&quot;6.15&quot; name=&quot;Engineering and consulting&quot;/&gt;
+            &lt;c:category id=&quot;6.16&quot; name=&quot;Other services&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;7&quot; name=&quot;Use and consumption&quot;&gt;
+            &lt;c:category id=&quot;7.1&quot; name=&quot;Consumption of goods&quot;/&gt;
+            &lt;c:category id=&quot;7.2&quot; name=&quot;Use of energy-using products&quot;/&gt;
+            &lt;c:category id=&quot;7.3&quot; name=&quot;Other use and consumption&quot;/&gt;
+        &lt;/c:category&gt;
+    &lt;/c:categories&gt;
+    &lt;c:categories dataType=&quot;LCIAMethod&quot;&gt;
+        &lt;c:category id=&quot;1&quot; name=&quot;Endpoint/damage level LCIA methods&quot;&gt;
+            &lt;c:category id=&quot;1.1&quot; name=&quot;Natural resources&quot;&gt;
+                &lt;c:category id=&quot;1.1.1&quot; name=&quot;Land use&quot;/&gt;
+                &lt;c:category id=&quot;1.1.2&quot; name=&quot;Abiotic resource depletion&quot;/&gt;
+                &lt;c:category id=&quot;1.1.3&quot; name=&quot;Biotic resource depletion&quot;/&gt;
+                &lt;c:category id=&quot;1.1.4&quot; name=&quot;Combined&quot;/&gt;
+                &lt;c:category id=&quot;1.1.5&quot; name=&quot;other&quot;/&gt;
+            &lt;/c:category&gt;
+            &lt;c:category id=&quot;1.2&quot; name=&quot;Natural environment&quot;&gt;
+                &lt;c:category id=&quot;1.2.1&quot; name=&quot;Climate change&quot;/&gt;
+                &lt;c:category id=&quot;1.2.2&quot; name=&quot;Ozone depletion&quot;/&gt;
+                &lt;c:category id=&quot;1.2.3&quot; name=&quot;Terrestrial Eutrophication&quot;/&gt;
+                &lt;c:category id=&quot;1.2.4&quot; name=&quot;Aquatic Eutrophication&quot;/&gt;
+                &lt;c:category id=&quot;1.2.5&quot; name=&quot;Acidification&quot;/&gt;
+                &lt;c:category id=&quot;1.2.6&quot; name=&quot;Photochemical ozone creation&quot;/&gt;
+                &lt;c:category id=&quot;1.2.7&quot; name=&quot;Land use&quot;/&gt;
+                &lt;c:category id=&quot;1.2.8&quot; name=&quot;Ionizing radiation&quot;/&gt;
+                &lt;c:category id=&quot;1.2.9&quot; name=&quot;Aquatic eco-toxicity&quot;/&gt;
+                &lt;c:category id=&quot;1.2.10&quot; name=&quot;Terrestrial eco-toxicity&quot;/&gt;
+                &lt;c:category id=&quot;1.2.11&quot; name=&quot;Combined&quot;/&gt;
+                &lt;c:category id=&quot;1.2.12&quot; name=&quot;other&quot;/&gt;
+            &lt;/c:category&gt;
+            &lt;c:category id=&quot;1.3&quot; name=&quot;Human health&quot;&gt;
+                &lt;c:category id=&quot;1.3.1&quot; name=&quot;Climate change&quot;/&gt;
+                &lt;c:category id=&quot;1.3.2&quot; name=&quot;Ozone depletion&quot;/&gt;
+                &lt;c:category id=&quot;1.3.3&quot; name=&quot;Photochemical ozone creation&quot;/&gt;
+                &lt;c:category id=&quot;1.3.4&quot; name=&quot;Ionizing radiation&quot;/&gt;
+                &lt;c:category id=&quot;1.3.5&quot; name=&quot;Cancer human health effects&quot;/&gt;
+                &lt;c:category id=&quot;1.3.6&quot; name=&quot;Non-cancer human health effects&quot;/&gt;
+                &lt;c:category id=&quot;1.3.7&quot; name=&quot;Respiratory inorganics&quot;/&gt;
+                &lt;c:category id=&quot;1.3.8&quot; name=&quot;Combined&quot;/&gt;
+                &lt;c:category id=&quot;1.3.9&quot; name=&quot;other&quot;/&gt;
+            &lt;/c:category&gt;
+            &lt;c:category id=&quot;1.4&quot; name=&quot;Man-made environment&quot;/&gt;
+            &lt;c:category id=&quot;1.4&quot; name=&quot;Combined&quot;/&gt;
+            &lt;c:category id=&quot;1.4&quot; name=&quot;other&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;2&quot; name=&quot;Midpoint level LCIA methods&quot;&gt;
+            &lt;c:category id=&quot;2.1&quot; name=&quot;Climate change&quot;/&gt;
+            &lt;c:category id=&quot;2.2&quot; name=&quot;Ozone depletion&quot;/&gt;
+            &lt;c:category id=&quot;2.3&quot; name=&quot;Terrestrial Eutrophication&quot;/&gt;
+            &lt;c:category id=&quot;2.4&quot; name=&quot;Aquatic Eutrophication&quot;/&gt;
+            &lt;c:category id=&quot;2.5&quot; name=&quot;Acidification&quot;/&gt;
+            &lt;c:category id=&quot;2.6&quot; name=&quot;Photochemical ozone creation&quot;/&gt;
+            &lt;c:category id=&quot;2.7&quot; name=&quot;Land use&quot;/&gt;
+            &lt;c:category id=&quot;2.8&quot; name=&quot;Abiotic resource depletion&quot;/&gt;
+            &lt;c:category id=&quot;2.9&quot; name=&quot;Biotic resource depletion&quot;/&gt;
+            &lt;c:category id=&quot;2.10&quot; name=&quot;Ionizing radiation&quot;/&gt;
+            &lt;c:category id=&quot;2.11&quot; name=&quot;Cancer human health effects&quot;/&gt;
+            &lt;c:category id=&quot;2.12&quot; name=&quot;Non-cancer human health effects&quot;/&gt;
+            &lt;c:category id=&quot;2.13&quot; name=&quot;Respiratory inorganics&quot;/&gt;
+            &lt;c:category id=&quot;2.14&quot; name=&quot;Aquatic eco-toxicity&quot;/&gt;
+            &lt;c:category id=&quot;2.15&quot; name=&quot;Terrestrial eco-toxicity&quot;/&gt;
+            &lt;c:category id=&quot;2.16&quot; name=&quot;Combined&quot;/&gt;
+            &lt;c:category id=&quot;2.17&quot; name=&quot;other&quot;/&gt;
+        &lt;/c:category&gt;
+    &lt;/c:categories&gt;
+    &lt;c:categories dataType=&quot;Flow&quot;&gt;
+        &lt;c:category id=&quot;1&quot; name=&quot;Emissions&quot;&gt;
+            &lt;c:category id=&quot;1.1&quot; name=&quot;Radioactives&quot;/&gt;
+            &lt;c:category id=&quot;1.2&quot; name=&quot;Pesticides&quot;/&gt;
+            &lt;c:category id=&quot;1.3&quot; name=&quot;Particles&quot;/&gt;
+            &lt;c:category id=&quot;1.4&quot; name=&quot;Metal and semimetal elements and ions&quot;/&gt;
+            &lt;c:category id=&quot;1.5&quot; name=&quot;Non-metallic or -semimetallic ions&quot;/&gt;
+            &lt;c:category id=&quot;1.6&quot; name=&quot;Inorganic covalent compounds&quot;/&gt;
+            &lt;c:category id=&quot;1.7&quot; name=&quot;Cyclic organics&quot;/&gt;
+            &lt;c:category id=&quot;1.8&quot; name=&quot;Acylic organics&quot;/&gt;
+            &lt;c:category id=&quot;1.9&quot; name=&quot;Other substance type&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;5&quot; name=&quot;Energy carriers and technologies&quot;&gt;
+            &lt;c:category id=&quot;5.1&quot; name=&quot;Energetic raw materials&quot;/&gt;
+            &lt;c:category id=&quot;5.2&quot; name=&quot;Electricity&quot;/&gt;
+            &lt;c:category id=&quot;5.3&quot; name=&quot;Heat and steam&quot;/&gt;
+            &lt;c:category id=&quot;5.4&quot; name=&quot;Mechanical energy&quot;/&gt;
+            &lt;c:category id=&quot;5.5&quot; name=&quot;Hard coal based fuels&quot;/&gt;
+            &lt;c:category id=&quot;5.6&quot; name=&quot;Lignite based fuels&quot;/&gt;
+            &lt;c:category id=&quot;5.7&quot; name=&quot;Crude oil based fuels&quot;/&gt;
+            &lt;c:category id=&quot;5.8&quot; name=&quot;Natural gas based fuels&quot;/&gt;
+            &lt;c:category id=&quot;5.9&quot; name=&quot;Nuclear fuels&quot;/&gt;
+            &lt;c:category id=&quot;5.10&quot; name=&quot;Other non-renewable fuels&quot;/&gt;
+            &lt;c:category id=&quot;5.11&quot; name=&quot;Renewable fuels&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;6&quot; name=&quot;Materials production&quot;&gt;
+            &lt;c:category id=&quot;6.1&quot; name=&quot;Raw materials&quot;/&gt;
+            &lt;c:category id=&quot;6.2&quot; name=&quot;Metals and semimetals&quot;/&gt;
+            &lt;c:category id=&quot;6.3&quot; name=&quot;Organic chemicals&quot;/&gt;
+            &lt;c:category id=&quot;6.4&quot; name=&quot;Inorganic chemicals&quot;/&gt;
+            &lt;c:category id=&quot;6.5&quot; name=&quot;Glass and ceramics&quot;/&gt;
+            &lt;c:category id=&quot;6.6&quot; name=&quot;Other mineralic materials&quot;/&gt;
+            &lt;c:category id=&quot;6.7&quot; name=&quot;Plastics&quot;/&gt;
+            &lt;c:category id=&quot;6.8&quot; name=&quot;Paper and cardboards&quot;/&gt;
+            &lt;c:category id=&quot;6.9&quot; name=&quot;Water&quot;/&gt;
+            &lt;c:category id=&quot;6.10&quot; name=&quot;Agricultural production means&quot;/&gt;
+            &lt;c:category id=&quot;6.11&quot; name=&quot;Food and renewable raw materials&quot;/&gt;
+            &lt;c:category id=&quot;6.12&quot; name=&quot;Wood&quot;/&gt;
+            &lt;c:category id=&quot;6.13&quot; name=&quot;Other materials&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;7&quot; name=&quot;Systems&quot;&gt;
+            &lt;c:category id=&quot;7.1&quot; name=&quot;Packaging&quot;/&gt;
+            &lt;c:category id=&quot;7.2&quot; name=&quot;Electrics and electronics&quot;/&gt;
+            &lt;c:category id=&quot;7.3&quot; name=&quot;Vehicles&quot;/&gt;
+            &lt;c:category id=&quot;7.4&quot; name=&quot;Other machines&quot;/&gt;
+            &lt;c:category id=&quot;7.5&quot; name=&quot;Construction&quot;/&gt;
+            &lt;c:category id=&quot;7.6&quot; name=&quot;White goods&quot;/&gt;
+            &lt;c:category id=&quot;7.7&quot; name=&quot;Textiles, furnitures and other interiors&quot;/&gt;
+            &lt;c:category id=&quot;7.8&quot; name=&quot;Unspecific parts&quot;/&gt;
+            &lt;c:category id=&quot;7.9&quot; name=&quot;Paints and chemical preparations&quot;/&gt;
+            &lt;c:category id=&quot;7.10&quot; name=&quot;Other systems&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;8&quot; name=&quot;End-of-life treatment&quot;&gt;
+            &lt;c:category id=&quot;8.1&quot; name=&quot;Reuse or further use&quot;/&gt;
+            &lt;c:category id=&quot;8.2&quot; name=&quot;Material recycling&quot;/&gt;
+            &lt;c:category id=&quot;8.3&quot; name=&quot;Raw material recycling&quot;/&gt;
+            &lt;c:category id=&quot;8.4&quot; name=&quot;Energy recycling&quot;/&gt;
+            &lt;c:category id=&quot;8.5&quot; name=&quot;Landfilling&quot;/&gt;
+            &lt;c:category id=&quot;8.6&quot; name=&quot;Waste collection&quot;/&gt;
+            &lt;c:category id=&quot;8.7&quot; name=&quot;Waste water treatment&quot;/&gt;
+            &lt;c:category id=&quot;8.8&quot; name=&quot;Raw gas treatment&quot;/&gt;
+            &lt;c:category id=&quot;8.9&quot; name=&quot;Other end-of-life services&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;9&quot; name=&quot;Transport services&quot;&gt;
+            &lt;c:category id=&quot;9.1&quot; name=&quot;Road&quot;/&gt;
+            &lt;c:category id=&quot;9.2&quot; name=&quot;Rail&quot;/&gt;
+            &lt;c:category id=&quot;9.3&quot; name=&quot;Water&quot;/&gt;
+            &lt;c:category id=&quot;9.4&quot; name=&quot;Air&quot;/&gt;
+            &lt;c:category id=&quot;9.5&quot; name=&quot;Other transport&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;10&quot; name=&quot;Other Services&quot;&gt;
+            &lt;c:category id=&quot;10.1&quot; name=&quot;Cleaning&quot;/&gt;
+            &lt;c:category id=&quot;10.2&quot; name=&quot;Storage&quot;/&gt;
+            &lt;c:category id=&quot;10.3&quot; name=&quot;Health, social services, beauty and wellness&quot;/&gt;
+            &lt;c:category id=&quot;10.4&quot; name=&quot;Repair and maintenance&quot;/&gt;
+            &lt;c:category id=&quot;10.5&quot; name=&quot;Sale and whole sale&quot;/&gt;
+            &lt;c:category id=&quot;10.6&quot; name=&quot;Communication and information services&quot;/&gt;
+            &lt;c:category id=&quot;10.7&quot; name=&quot;Financial, legal, and insurance&quot;/&gt;
+            &lt;c:category id=&quot;10.8&quot; name=&quot;Administration and government&quot;/&gt;
+            &lt;c:category id=&quot;10.9&quot; name=&quot;Defence&quot;/&gt;
+            &lt;c:category id=&quot;10.10&quot; name=&quot;Lodging and gastronomy&quot;/&gt;
+            &lt;c:category id=&quot;10.11&quot; name=&quot;Education&quot;/&gt;
+            &lt;c:category id=&quot;10.12&quot; name=&quot;Research and development&quot;/&gt;
+            &lt;c:category id=&quot;10.13&quot; name=&quot;Entertainment&quot;/&gt;
+            &lt;c:category id=&quot;10.14&quot; name=&quot;Renting&quot;/&gt;
+            &lt;c:category id=&quot;10.15&quot; name=&quot;Engineering and consulting&quot;/&gt;
+            &lt;c:category id=&quot;10.16&quot; name=&quot;Other services&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;11&quot; name=&quot;Use and consumption&quot;&gt;
+            &lt;c:category id=&quot;11.1&quot; name=&quot;Consumption of goods&quot;/&gt;
+            &lt;c:category id=&quot;11.2&quot; name=&quot;Use of energy-using products&quot;/&gt;
+            &lt;c:category id=&quot;11.3&quot; name=&quot;Other use and consumption&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;12&quot; name=&quot;Wastes&quot;&gt;
+            &lt;c:category id=&quot;12.1&quot; name=&quot;Mining waste&quot;/&gt;
+            &lt;c:category id=&quot;12.2&quot; name=&quot;Construction waste&quot;/&gt;
+            &lt;c:category id=&quot;12.3&quot; name=&quot;Production residues&quot;/&gt;
+            &lt;c:category id=&quot;12.4&quot; name=&quot;Post consumer waste&quot;/&gt;
+            &lt;c:category id=&quot;12.5&quot; name=&quot;Radioactive waste&quot;/&gt;
+            &lt;c:category id=&quot;12.6&quot; name=&quot;Raw gas&quot;/&gt;
+            &lt;c:category id=&quot;12.7&quot; name=&quot;Waste water&quot;/&gt;
+            &lt;c:category id=&quot;12.8&quot; name=&quot;Other waste&quot;/&gt;
+        &lt;/c:category&gt;
+    &lt;/c:categories&gt;
+    &lt;c:categories dataType=&quot;FlowProperty&quot;&gt;
+        &lt;c:category id=&quot;1&quot; name=&quot;Technical flow properties&quot;/&gt;
+        &lt;c:category id=&quot;2&quot; name=&quot;Chemical composition of flows&quot;/&gt;
+        &lt;c:category id=&quot;3&quot; name=&quot;Economic flow properties&quot;/&gt;
+        &lt;c:category id=&quot;4&quot; name=&quot;Other flow properties&quot;/&gt;
+    &lt;/c:categories&gt;
+    &lt;c:categories dataType=&quot;UnitGroup&quot;&gt;
+        &lt;c:category id=&quot;1&quot; name=&quot;Technical unit groups&quot;/&gt;
+        &lt;c:category id=&quot;2&quot; name=&quot;Chemical composition unit groups&quot;/&gt;
+        &lt;c:category id=&quot;3&quot; name=&quot;Economic unit groups&quot;/&gt;
+        &lt;c:category id=&quot;4&quot; name=&quot;Other unit groups&quot;/&gt;
+    &lt;/c:categories&gt;
+    &lt;c:categories dataType=&quot;Contact&quot;&gt;
+        &lt;c:category id=&quot;1&quot; name=&quot;Group of organisations, project&quot;/&gt;
+        &lt;c:category id=&quot;2&quot; name=&quot;Organisations&quot;&gt;
+            &lt;c:category id=&quot;2.1&quot; name=&quot;Private companies&quot;/&gt;
+            &lt;c:category id=&quot;2.2&quot; name=&quot;Governmental organisations&quot;/&gt;
+            &lt;c:category id=&quot;2.3&quot; name=&quot;Non-governmental organisations&quot;/&gt;
+            &lt;c:category id=&quot;2.4&quot; name=&quot;Other organisations&quot;/&gt;
+        &lt;/c:category&gt;
+        &lt;c:category id=&quot;3&quot; name=&quot;Working groups within organisation&quot;/&gt;
+        &lt;c:category id=&quot;4&quot; name=&quot;Persons&quot;/&gt;
+        &lt;c:category id=&quot;5&quot; name=&quot;Other&quot;/&gt;
+    &lt;/c:categories&gt;
+    &lt;c:categories dataType=&quot;Source&quot;&gt;
+        &lt;c:category id=&quot;0&quot; name=&quot;Images&quot;/&gt;
+        &lt;c:category id=&quot;1&quot; name=&quot;Data set formats&quot;/&gt;
+        &lt;c:category id=&quot;2&quot; name=&quot;Databases&quot;/&gt;
+        &lt;c:category id=&quot;3&quot; name=&quot;Compliance systems&quot;/&gt;
+        &lt;c:category id=&quot;4&quot; name=&quot;Statistical classifications&quot;/&gt;
+        &lt;c:category id=&quot;5&quot; name=&quot;Publications and communications&quot;/&gt;
+        &lt;c:category id=&quot;6&quot; name=&quot;Other source types&quot;/&gt;
+    &lt;/c:categories&gt;
+&lt;/c:CategorySystem&gt;
+</code></pre><footer>
+</footer>
+</html>

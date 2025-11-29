@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET all Source datasets that represent a compliance system</h1>
+<p>GET operation to retrieve a list of source datasets representing a compliance system, which are identified by having "Compliance systems" as level 0 classification.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /sources/complianceSystems
+</code></pre>
+<h4>Format</h4>
+<p>Data can either be returned in XML (default) or JSON formats, which can be controlled by using a request parameter:</p>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Values </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>format</em> </td>
+      <td align="left"><em>XML</em>,JSON </td>
+      <td align="left">Returns the result in the specified format. </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<p>The response returned is a list of source dataset overview objects, wrapped in a dataSetList object. See the section <a href="#Response_Elements_DatasetList">"DataSetList Response Elements"</a> for a detailed description.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /sources/complianceSystems
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+&lt;sapi:dataSetList xmlns:sapi=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI&quot; xmlns:xlink=&quot;http://www.w3.org/1999/xlink&quot; 
+xmlns:s=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI/Source&quot;  sapi:totalSize=&quot;4&quot; sapi:startIndex=&quot;0&quot; sapi:pageSize=&quot;4&quot;&gt;
+&lt;s:source sapi:sourceId=&quot;ACME2&quot; xlink:href=&quot;http://localhost:8080/Node/sources/b00f9ec0-7874-11e3-981f-0800200c9a66&quot;&gt;
+    &lt;sapi:uuid&gt;b00f9ec0-7874-11e3-981f-0800200c9a66&lt;/sapi:uuid&gt;
+    &lt;sapi:dataSetVersion&gt;00.02.000&lt;/sapi:dataSetVersion&gt;
+    &lt;sapi:name xml:lang=&quot;en&quot;&gt;EN 15804&lt;/sapi:name&gt;
+    &lt;sapi:name xml:lang=&quot;de&quot;&gt;EN 15804&lt;/sapi:name&gt;
+    &lt;sapi:classification name=&quot;ilcd&quot;&gt;
+        &lt;sapi:class level=&quot;0&quot;&gt;Compliance systems&lt;/sapi:class&gt;
+    &lt;/sapi:classification&gt;
+&lt;/s:source&gt;
+&lt;s:source sapi:sourceId=&quot;ACME2&quot; xlink:href=&quot;http://localhost:8080/Node/sources/d92a1a12-2545-49e2-a585-55c259997756&quot;&gt;
+    &lt;sapi:uuid&gt;d92a1a12-2545-49e2-a585-55c259997756&lt;/sapi:uuid&gt;
+    &lt;sapi:dataSetVersion&gt;30.00.000&lt;/sapi:dataSetVersion&gt;
+    &lt;sapi:name xml:lang=&quot;en&quot;&gt;ILCD Data Network - Entry-level&lt;/sapi:name&gt;
+    &lt;sapi:classification name=&quot;ilcd&quot;&gt;
+        &lt;sapi:class level=&quot;0&quot;&gt;Compliance systems&lt;/sapi:class&gt;
+    &lt;/sapi:classification&gt;
+&lt;/s:source&gt;
+&lt;s:source sapi:sourceId=&quot;ACME2&quot; xlink:href=&quot;http://localhost:8080/Node/sources/ab25397d-fbf8-4563-889a-5bb7fb1baa93&quot;&gt;
+    &lt;sapi:uuid&gt;ab25397d-fbf8-4563-889a-5bb7fb1baa93&lt;/sapi:uuid&gt;
+    &lt;sapi:dataSetVersion&gt;00.00.000&lt;/sapi:dataSetVersion&gt;
+    &lt;sapi:name xml:lang=&quot;en&quot;&gt;ISO 14040 conformity system&lt;/sapi:name&gt;
+    &lt;sapi:classification name=&quot;ilcd&quot;&gt;
+        &lt;sapi:class level=&quot;0&quot;&gt;Compliance systems&lt;/sapi:class&gt;
+    &lt;/sapi:classification&gt;
+&lt;/s:source&gt;
+&lt;s:source sapi:sourceId=&quot;ACME2&quot; xlink:href=&quot;http://localhost:8080/Node/sources/66279383-8dc3-46c1-80d1-99866cc01e6a&quot;&gt;
+    &lt;sapi:uuid&gt;66279383-8dc3-46c1-80d1-99866cc01e6a&lt;/sapi:uuid&gt;
+    &lt;sapi:dataSetVersion&gt;00.00.000&lt;/sapi:dataSetVersion&gt;
+    &lt;sapi:name xml:lang=&quot;en&quot;&gt;PEF/OEF implementation, mandatory data 2016-2020&lt;/sapi:name&gt;
+    &lt;sapi:classification name=&quot;ilcd&quot;&gt;
+        &lt;sapi:class level=&quot;0&quot;&gt;Compliance systems&lt;/sapi:class&gt;
+    &lt;/sapi:classification&gt;
+&lt;/s:source&gt;
+</code></pre>
+<p>&lt;/sapi:dataSetList&gt;</p><footer>
+</footer>
+</html>

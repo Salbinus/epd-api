@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET Producers or Consumers of a Flow</h1>
+<p>GET operation to identify processes that produce or consume a specific flow.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /flows/{uuid}?version={version}/producers/
+GET /flows/{uuid}?version={version}/consumers/
+</code></pre>
+<h3>Request Parameters</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">** </td>
+      <td align="left">Type: </td>
+    </tr>
+    <tr>
+      <td align="center"> </td>
+      <td align="left">Default: </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<h3>Response Elements</h3>
+<p>By default (and with proper access permissions), the full ILCD-formatted dataset is returned as HTML representation (if not otherwise specified). See the section <a href="#response_elements">"Response Elements"</a> for response elements in overview.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+</code></pre>
+<p>~~~~ {.myxml} ~~~~</p><footer>
+</footer>
+</html>

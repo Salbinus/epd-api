@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head><hr/>
+<h1>GET all Source datasets that represent a database</h1>
+<p>GET operation to retrieve a list of source datasets representing a database, which are identified by having "Database" as level 0 classification.</p>
+<h2>Requests</h2>
+<h3>Syntax</h3>
+<pre><code>GET /sources/databases
+</code></pre>
+<h4>Format</h4>
+<p>Data can either be returned in XML (default) or JSON formats, which can be controlled by using a request parameter:</p>
+<table>
+  <thead>
+    <tr>
+      <th align="center">Name </th>
+      <th align="left">Values </th>
+      <th align="left">Description </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><em>format</em> </td>
+      <td align="left"><em>XML</em>,JSON </td>
+      <td align="left">Returns the result in the specified format. </td>
+    </tr>
+  </tbody>
+</table>
+<h2>Responses</h2>
+<p>The response returned is a list of source dataset overview objects, wrapped in a dataSetList object. See the section <a href="#Response_Elements_DatasetList">"DataSetList Response Elements"</a> for a detailed description.</p>
+<h2>Examples</h2>
+<h3>Sample Request</h3>
+<pre><code>GET /sources/databases
+</code></pre>
+<h3>Sample Response</h3>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/xml
+&lt;sapi:dataSetList xmlns:sapi=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI&quot; xmlns:xlink=&quot;http://www.w3.org/1999/xlink&quot; xmlns:s=&quot;http://www.ilcd-network.org/ILCD/ServiceAPI/Source&quot; sapi:totalSize=&quot;4&quot;
+    sapi:startIndex=&quot;0&quot; sapi:pageSize=&quot;4&quot;&gt;
+    &lt;s:source sapi:sourceId=&quot;ACME2&quot; xlink:href=&quot;http://lcdn.thinkstep.com/Node/sources/b497a91f-e14b-4b69-8f28-f50eb1576766?version=00.03.001&quot;&gt;
+        &lt;sapi:uuid&gt;b497a91f-e14b-4b69-8f28-f50eb1576766&lt;/sapi:uuid&gt;
+        &lt;sapi:dataSetVersion&gt;00.03.001&lt;/sapi:dataSetVersion&gt;
+        &lt;sapi:name xml:lang=&quot;en&quot;&gt;ecoinvent database (all versions)&lt;/sapi:name&gt;
+        &lt;sapi:classification name=&quot;ilcd&quot;&gt;
+            &lt;sapi:class level=&quot;0&quot; classId=&quot;ca877255-4278-4aae-960e-1f1951367f8d&quot;&gt;Databases&lt;/sapi:class&gt;
+        &lt;/sapi:classification&gt;
+    &lt;/s:source&gt;
+    &lt;s:source sapi:sourceId=&quot;ACME2&quot; xlink:href=&quot;http://lcdn.thinkstep.com/Node/sources/b9871155-5d59-45a9-a4b2-3d1eaf3a5916?version=03.00.000&quot;&gt;
+        &lt;sapi:uuid&gt;b9871155-5d59-45a9-a4b2-3d1eaf3a5916&lt;/sapi:uuid&gt;
+        &lt;sapi:dataSetVersion&gt;03.00.000&lt;/sapi:dataSetVersion&gt;
+        &lt;sapi:name xml:lang=&quot;en&quot;&gt;FAO (2005)&lt;/sapi:name&gt;
+        &lt;sapi:classification name=&quot;ilcd&quot;&gt;
+            &lt;sapi:class level=&quot;0&quot;&gt;Databases&lt;/sapi:class&gt;
+        &lt;/sapi:classification&gt;
+    &lt;/s:source&gt;
+    &lt;s:source sapi:sourceId=&quot;ACME2&quot; xlink:href=&quot;http://lcdn.thinkstep.com/Node/sources/28d74cc0-db8b-4d7e-bc44-5f6d56ce0c4a?version=00.03.001&quot;&gt;
+        &lt;sapi:uuid&gt;28d74cc0-db8b-4d7e-bc44-5f6d56ce0c4a&lt;/sapi:uuid&gt;
+        &lt;sapi:dataSetVersion&gt;00.03.001&lt;/sapi:dataSetVersion&gt;
+        &lt;sapi:name xml:lang=&quot;en&quot;&gt;GaBi database (all versions)&lt;/sapi:name&gt;
+        &lt;sapi:classification name=&quot;ilcd&quot;&gt;
+            &lt;sapi:class level=&quot;0&quot; classId=&quot;ca877255-4278-4aae-960e-1f1951367f8d&quot;&gt;Databases&lt;/sapi:class&gt;
+        &lt;/sapi:classification&gt;
+    &lt;/s:source&gt;
+&lt;/sapi:dataSetList&gt;
+</code></pre><footer>
+</footer>
+</html>
