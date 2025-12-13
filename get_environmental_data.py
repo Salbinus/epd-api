@@ -12,7 +12,7 @@ import sys
 import json
 import argparse
 from query_product import EPDApiClient
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple
 
 
 def get_epd_for_product(client: EPDApiClient, product_name: str) -> Optional[str]:
@@ -187,8 +187,15 @@ def extract_exchanges(epd_data: Dict[str, Any]) -> List[Dict[str, Any]]:
         
         if isinstance(flow_ref, dict):
             short_desc = flow_ref.get('shortDescription', {})
-            if isinstance(short_desc, dict):
-                flow_name = short_desc.get('#text', 'Unknown')
+            if isinstance(short_desc, list):
+                # List of description objects (different languages)
+                for desc in short_desc:
+                    if isinstance(desc, dict):
+                        flow_name = desc.get('#text', desc.get('value', flow_name))
+                        if desc.get('@xml:lang') == 'en' or desc.get('lang') == 'en':
+                            break
+            elif isinstance(short_desc, dict):
+                flow_name = short_desc.get('#text', short_desc.get('value', 'Unknown'))
             elif isinstance(short_desc, str):
                 flow_name = short_desc
         
@@ -198,17 +205,34 @@ def extract_exchanges(epd_data: Dict[str, Any]) -> List[Dict[str, Any]]:
         # Get amounts by module
         amounts_by_module = {}
         other = exchange.get('common:other', {}) or exchange.get('other', {})
+        unit = "N/A"
         
         if isinstance(other, dict):
+            # Try to get unit first
+            unit_ref = other.get('referenceToUnitGroupDataSet', {}) or other.get('epd:referenceToUnitGroupDataSet', {})
+            if isinstance(unit_ref, dict):
+                unit_desc = unit_ref.get('shortDescription', {})
+                if isinstance(unit_desc, dict):
+                    unit = unit_desc.get('#text', 'N/A')
+                elif isinstance(unit_desc, list):
+                    for desc in unit_desc:
+                        if isinstance(desc, dict):
+                            unit = desc.get('#text', desc.get('value', unit))
+                            if desc.get('@xml:lang') == 'en' or desc.get('lang') == 'en':
+                                break
+                elif isinstance(unit_desc, str):
+                    unit = unit_desc
+            
+            # Get amounts
             amounts = other.get('amount', []) or other.get('epd:amount', [])
             if not isinstance(amounts, list):
                 amounts = [amounts]
             
             for amt in amounts:
                 if isinstance(amt, dict):
-                    module = amt.get('@module', '')
-                    scenario = amt.get('@scenario', '')
-                    value = amt.get('#text', '') or amt.get('@value', '')
+                    module = amt.get('@module', '') or amt.get('module', '')
+                    scenario = amt.get('@scenario', '') or amt.get('scenario', '')
+                    value = amt.get('#text', '') or amt.get('@value', '') or amt.get('value', '')
                     
                     try:
                         value = float(value) if value else 0.0
@@ -229,13 +253,247 @@ def extract_exchanges(epd_data: Dict[str, Any]) -> List[Dict[str, Any]]:
             'name': flow_name,
             'direction': direction,
             'modules': amounts_by_module,
-            'meanAmount': mean_amount
+            'meanAmount': mean_amount,
+            'unit': unit
         })
     
     return exchanges
 
 
-def display_environmental_data(indicators: List[Dict[str, Any]], exchanges: List[Dict[str, Any]] = None):
+def extract_mfr_data(epd_data: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """
+    Extract all candidate Materials for Recycling (MFR) exchange data from EPD.
+    
+    Args:
+        epd_data: Full EPD data dictionary
+    
+    Returns:
+        List of dictionaries with MFR candidate data, each including:
+        - All exchange data (name, direction, modules, unit, etc.)
+        - match_confidence: 'exact' (contains "(MFR)") or 'keyword' (contains recycling keywords)
+        Sorted by confidence (exact matches first)
+    """
+    exchanges = extract_exchanges(epd_data)
+    candidates = []
+    
+    # Look for MFR exchange
+    mfr_keywords = ['mfr', 'materials for recycling', 'stoffe zum recycling', 'recycling']
+    
+    for exchange in exchanges:
+        flow_name = exchange.get('name', '').lower()
+        
+        # Check if it matches MFR criteria
+        has_keyword = any(keyword in flow_name for keyword in mfr_keywords)
+        has_mfr_tag = '(mfr)' in flow_name
+        
+        if has_keyword:
+            # Determine match confidence
+            if has_mfr_tag:
+                match_confidence = 'exact'
+            else:
+                match_confidence = 'keyword'
+            
+            # Add match confidence to exchange data
+            exchange_with_confidence = exchange.copy()
+            exchange_with_confidence['match_confidence'] = match_confidence
+            candidates.append(exchange_with_confidence)
+    
+    # Sort by confidence: exact matches first
+    candidates.sort(key=lambda x: 0 if x.get('match_confidence') == 'exact' else 1)
+    
+    return candidates
+
+
+def select_best_mfr_candidate(mfr_candidates: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """
+    Select the best MFR candidate from a list of candidates.
+    
+    Priority order:
+    1. Exact match with A1-A3 module value
+    2. Exact match with any module value
+    3. Keyword match with A1-A3 module value
+    4. First keyword match with any module value
+    5. None if no candidates
+    
+    Args:
+        mfr_candidates: List of MFR candidate dictionaries
+    
+    Returns:
+        Best MFR candidate dictionary or None
+    """
+    if not mfr_candidates:
+        return None
+    
+    # Try exact match with A1-A3
+    for candidate in mfr_candidates:
+        if candidate.get('match_confidence') == 'exact':
+            modules = candidate.get('modules', {})
+            for mod_key in modules.keys():
+                if 'A1-A3' in mod_key and modules[mod_key] is not None:
+                    return candidate
+    
+    # Try exact match with any module
+    for candidate in mfr_candidates:
+        if candidate.get('match_confidence') == 'exact':
+            modules = candidate.get('modules', {})
+            if any(v is not None for v in modules.values()):
+                return candidate
+    
+    # Try keyword match with A1-A3
+    for candidate in mfr_candidates:
+        if candidate.get('match_confidence') == 'keyword':
+            modules = candidate.get('modules', {})
+            for mod_key in modules.keys():
+                if 'A1-A3' in mod_key and modules[mod_key] is not None:
+                    return candidate
+    
+    # Return first candidate with any module value
+    for candidate in mfr_candidates:
+        modules = candidate.get('modules', {})
+        if any(v is not None for v in modules.values()):
+            return candidate
+    
+    # Return first candidate if nothing else matches
+    return mfr_candidates[0] if mfr_candidates else None
+
+
+def extract_gwp_total_cradle_to_gate(indicators: List[Dict[str, Any]]) -> Tuple[Optional[float], Optional[str]]:
+    """
+    Extract GWP total value for cradle-to-gate (A1-A3 module).
+    
+    Args:
+        indicators: List of indicator dictionaries
+    
+    Returns:
+        Tuple of (gwp_value, gwp_unit) or (None, None) if not found
+    """
+    # Look for GWP-total indicator
+    gwp_keywords = ['gwp-total', 'global warming potential total', 'treibhauspotential']
+    
+    for indicator in indicators:
+        name = indicator.get('name', '').lower()
+        if any(keyword in name for keyword in gwp_keywords) and 'total' in name:
+            unit = indicator.get('unit', 'N/A')
+            modules = indicator.get('modules', {})
+            
+            # Priority 1: Look for A1-A3 module
+            for mod_key, value in modules.items():
+                if 'A1-A3' in mod_key and value is not None:
+                    # Check if there's a scenario - prefer scenarios without specific scenarios
+                    if '(' not in mod_key or 'scenario' not in mod_key.lower():
+                        return (value, unit)
+            
+            # Priority 2: Try A1, A2, A3 individually
+            for module in ['A1', 'A2', 'A3']:
+                for mod_key, value in modules.items():
+                    if module in mod_key and value is not None and 'A1-A3' not in mod_key:
+                        if '(' not in mod_key or 'scenario' not in mod_key.lower():
+                            return (value, unit)
+            
+            # Priority 3: Any A1-A3 with scenario
+            for mod_key, value in modules.items():
+                if 'A1-A3' in mod_key and value is not None:
+                    return (value, unit)
+            
+            # Priority 4: Any module value
+            for mod_key, value in modules.items():
+                if value is not None:
+                    return (value, unit)
+            
+            # Priority 5: Use meanAmount if available
+            mean_amount = indicator.get('meanAmount')
+            if mean_amount is not None:
+                return (mean_amount, unit)
+    
+    return (None, None)
+
+
+def extract_mfr_value_cradle_to_gate(mfr_candidate: Dict[str, Any]) -> Tuple[Optional[float], Optional[str]]:
+    """
+    Extract MFR value for cradle-to-gate (A1-A3 module) from MFR candidate.
+    
+    Args:
+        mfr_candidate: MFR candidate dictionary
+    
+    Returns:
+        Tuple of (mfr_value, mfr_unit) or (None, None) if not found
+    """
+    if not mfr_candidate:
+        return (None, None)
+    
+    unit = mfr_candidate.get('unit', 'kg')
+    modules = mfr_candidate.get('modules', {})
+    
+    # Priority 1: Look for A1-A3 module without scenario
+    for mod_key, value in modules.items():
+        if 'A1-A3' in mod_key and value is not None:
+            if '(' not in mod_key or 'scenario' not in mod_key.lower():
+                return (value, unit)
+    
+    # Priority 2: Any A1-A3 module
+    for mod_key, value in modules.items():
+        if 'A1-A3' in mod_key and value is not None:
+            return (value, unit)
+    
+    # Priority 3: Try A1, A2, A3 individually
+    for module in ['A1', 'A2', 'A3']:
+        for mod_key, value in modules.items():
+            if module in mod_key and value is not None and 'A1-A3' not in mod_key:
+                return (value, unit)
+    
+    # Priority 4: Any module value
+    for mod_key, value in modules.items():
+        if value is not None:
+            return (value, unit)
+    
+    # Priority 5: Use meanAmount if available
+    mean_amount = mfr_candidate.get('meanAmount')
+    if mean_amount is not None:
+        return (mean_amount, unit)
+    
+    return (None, None)
+
+
+def prepare_db_row(indicators: List[Dict[str, Any]], mfr_candidates: List[Dict[str, Any]], 
+                   obd_uuid: str, material_id: Optional[str] = None, 
+                   mat_name: Optional[str] = None) -> Dict[str, Any]:
+    """
+    Prepare a database row from EPD data.
+    
+    Args:
+        indicators: List of environmental indicator dictionaries
+        mfr_candidates: List of MFR candidate dictionaries
+        obd_uuid: EPD UUID from Ökobau.dat
+        material_id: Optional material ID
+        mat_name: Optional material name
+    
+    Returns:
+        Dictionary matching database schema
+    """
+    # Extract GWP total (cradle-to-gate A1-A3)
+    gwp_total, gwp_unit = extract_gwp_total_cradle_to_gate(indicators)
+    
+    # Select best MFR candidate and extract value
+    best_mfr = select_best_mfr_candidate(mfr_candidates)
+    mfr_value, mfr_unit = extract_mfr_value_cradle_to_gate(best_mfr)
+    
+    return {
+        'obd_uuid': obd_uuid,
+        'material_id': material_id,
+        'mat_name': mat_name,
+        'gwp_total': gwp_total,
+        'gwp_unit': gwp_unit,
+        'mfr': mfr_value,
+        'mfr_unit': mfr_unit,
+        'norm_version': None,
+        'data_source': None,
+        'source_url': None,
+        'quality_flag': None,
+        'imported_at': None
+    }
+
+
+def display_environmental_data(indicators: List[Dict[str, Any]], exchanges: List[Dict[str, Any]] = None, mfr_candidates: List[Dict[str, Any]] = None):
     """Display environmental data in a readable format"""
     print("\n" + "="*70)
     print("ENVIRONMENTAL IMPACT INDICATORS")
@@ -285,6 +543,32 @@ def display_environmental_data(indicators: List[Dict[str, Any]], exchanges: List
         elif indicator['meanAmount'] is not None:
             print(f"   Mean Value: {indicator['meanAmount']} {unit}")
     
+    # Display MFR data if available
+    if mfr_candidates:
+        print("\n" + "="*70)
+        print("MATERIALS FOR RECYCLING (MFR) - CANDIDATES")
+        print("="*70)
+        
+        for idx, mfr_candidate in enumerate(mfr_candidates, 1):
+            mfr_name = mfr_candidate.get('name', 'Materials for recycling (MFR)')
+            mfr_unit = mfr_candidate.get('unit', 'kg')
+            match_conf = mfr_candidate.get('match_confidence', 'unknown')
+            print(f"\n♻️  Candidate {idx}: {mfr_name} [{mfr_unit}] (match: {match_conf})")
+            
+            if mfr_candidate.get('modules'):
+                for module, value in sorted(mfr_candidate['modules'].items()):
+                    if value is not None:
+                        print(f"   {module:20s}: {value:>12.4f} {mfr_unit}")
+            elif mfr_candidate.get('meanAmount') is not None:
+                print(f"   Mean Value: {mfr_candidate['meanAmount']} {mfr_unit}")
+        
+        # Show selected best candidate
+        best_mfr = select_best_mfr_candidate(mfr_candidates)
+        if best_mfr:
+            mfr_value, mfr_unit = extract_mfr_value_cradle_to_gate(best_mfr)
+            if mfr_value is not None:
+                print(f"\n✅ Selected MFR value (cradle-to-gate): {mfr_value:.4f} {mfr_unit}")
+    
     # Summary of important indicators
     if found_important:
         print("\n" + "="*70)
@@ -313,6 +597,15 @@ def display_environmental_data(indicators: List[Dict[str, Any]], exchanges: List
                     for mod_key, value in sorted(pe['modules'].items()):
                         if value is not None and 'A1-A3' in mod_key:
                             print(f"   {mod_key}: {value:.4f} {pe['unit']}")
+        
+        # MFR summary
+        if mfr_candidates:
+            best_mfr = select_best_mfr_candidate(mfr_candidates)
+            if best_mfr:
+                mfr_value, mfr_unit = extract_mfr_value_cradle_to_gate(best_mfr)
+                if mfr_value is not None:
+                    print(f"\n♻️  Materials for Recycling (MFR) - Cradle-to-gate:")
+                    print(f"   A1-A3: {mfr_value:.4f} {mfr_unit}")
 
 
 def get_epd_data(client: EPDApiClient, epd_uuid: str) -> Dict[str, Any]:
@@ -351,6 +644,14 @@ def main():
                        help='Output format (default: table)')
     parser.add_argument('--show-exchanges', action='store_true',
                        help='Also show resource exchanges')
+    parser.add_argument('--export-db', action='store_true',
+                       help='Export in database-ready JSON format')
+    parser.add_argument('--export-csv', 
+                       help='Export to CSV file (provide filename)')
+    parser.add_argument('--material-id',
+                       help='Material ID for database row')
+    parser.add_argument('--show-all-mfr', action='store_true',
+                       help='Display all MFR candidates in console output')
     
     args = parser.parse_args()
     
@@ -395,19 +696,48 @@ def main():
     # Extract environmental indicators
     indicators = extract_environmental_indicators(epd_data)
     
+    # Extract MFR candidates (all matches)
+    mfr_candidates = extract_mfr_data(epd_data)
+    
     # Extract exchanges if requested
     exchanges = None
     if args.show_exchanges:
         exchanges = extract_exchanges(epd_data)
     
+    # Prepare database row if requested
+    if args.export_db or args.export_csv:
+        db_row = prepare_db_row(indicators, mfr_candidates, epd_uuid, 
+                               material_id=args.material_id, mat_name=args.product_name)
+        
+        if args.export_db:
+            print(json.dumps(db_row, indent=2))
+            return
+        
+        if args.export_csv:
+            import csv
+            # Write CSV with database column names
+            fieldnames = ['obd_uuid', 'material_id', 'mat_name', 'gwp_total', 'gwp_unit', 
+                         'mfr', 'mfr_unit', 'norm_version', 'data_source', 'source_url', 
+                         'quality_flag', 'imported_at']
+            with open(args.export_csv, 'w', newline='') as csvfile:
+                writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+                writer.writeheader()
+                writer.writerow(db_row)
+            print(f"✅ Exported database row to {args.export_csv}")
+            return
+    
     # Display results
     if args.format == 'json':
         output = {'indicators': indicators}
+        if mfr_candidates:
+            output['mfr_candidates'] = mfr_candidates
+            output['best_mfr'] = select_best_mfr_candidate(mfr_candidates)
         if exchanges:
             output['exchanges'] = exchanges
         print(json.dumps(output, indent=2))
     else:
-        display_environmental_data(indicators, exchanges)
+        # Show all MFR candidates if requested, otherwise show summary
+        display_environmental_data(indicators, exchanges, mfr_candidates if args.show_all_mfr else [])
         
         if exchanges and args.show_exchanges:
             print("\n" + "="*70)

@@ -115,10 +115,13 @@ class EPDApiClient:
         """
         Search for flows (products) by name
         
+        Note: The /flows?search=true endpoint is currently broken (500 error).
+        This method uses a workaround: fetches products and filters client-side.
+        
         Args:
             search_term: Product name to search for
             format: Response format ('json' or 'xml')
-            lang: Optional language code (e.g., 'de', 'en')
+            lang: Optional language code (e.g., 'de', 'en') - not used in workaround
         
         Returns:
             API response as dictionary (JSON) or string (XML)
@@ -414,4 +417,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
 
